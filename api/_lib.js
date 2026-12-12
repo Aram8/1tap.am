@@ -110,9 +110,15 @@ function safeEqual(a, b) {
 export async function passwordOk(pw) {
   // Ignore stray spaces or quotes around the value pasted into Vercel, and around what was typed.
   const clean = (v) => String(v || '').trim().replace(/^(["'])(.*)\1$/, '$2').trim();
-  const real = clean(env('ADMIN_PASSWORD'));
+  // Accept the name even with stray spaces or lower case (e.g. "admin_password ").
+  const all = (typeof process !== 'undefined' && process.env) || {};
+  const key = Object.keys(all).find((k) => k.trim().toUpperCase() === 'ADMIN_PASSWORD' && all[k]);
+  const real = clean(key ? all[key] : '');
   pw = clean(pw);
-  if (!real) throw new HttpError(503, 'ADMIN_PASSWORD is not set in Vercel yet.');
+  if (!real) {
+    const vercelEnv = env('VERCEL_ENV') || 'unknown';
+    throw new HttpError(503, `ADMIN_PASSWORD is not set in Vercel for this deployment (environment: ${vercelEnv}). Add it with "${vercelEnv}" ticked, then redeploy.`);
+  }
   // Compare hashes so the comparison is constant-length.
   return safeEqual(await hmac('pw:' + pw), await hmac('pw:' + real));
 }

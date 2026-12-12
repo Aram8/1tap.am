@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1tap admin</title>
+<style>
+:root{--navy:#173F6E;--cy:#4AC5D4;--bg:#F3F6F7;--card:#fff;--ink:#0E1B2C;--mute:#5B6B7D;--line:#DDE4EA;--red:#C8433A;--ok:#1E8E5A}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Armenian",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.btn{border:0;border-radius:999px;padding:9px 18px;background:var(--navy);color:#fff;font-weight:600}
+.btn.cy{background:var(--cy);color:#0B1F38}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.btn.red{background:transparent;color:var(--red);border:1px solid #EBC3BF}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=password],input[type=url],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{resize:vertical;min-height:42px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cy);outline-offset:0;border-color:var(--cy)}
+.edited{border-color:var(--cy)!important;background:#F2FBFC!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{background:#fff;padding:32px;border-radius:20px;width:100%;max-width:360px;box-shadow:0 10px 40px rgba(23,63,110,.08)}
+#login h1{margin:0 0 4px;font-size:22px;color:var(--navy)}
+#login p{margin:0 0 20px;color:var(--mute)}
+#login .btn{width:100%;margin-top:14px;padding:11px}
+.err{color:var(--red);min-height:1.5em;margin:8px 0 0;font-size:14px}
+/* app */
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px;max-width:1300px;margin:0 auto;flex-wrap:wrap}
+.bar b{font-size:17px;margin-right:auto}
+.bar b span{color:var(--cy)}
+#state{font-size:13px;opacity:.85}
+nav.tabs{display:flex;gap:4px;max-width:1300px;margin:0 auto;padding:0 12px;overflow-x:auto}
+nav.tabs button{background:none;border:0;color:#C9D6E6;padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav.tabs button[aria-selected=true]{color:#fff;border-color:var(--cy)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--cy);color:#0B1F38;font-size:12px;text-align:center}
+.layout{display:flex;gap:18px;max-width:1300px;margin:0 auto;padding:18px}
+main{flex:1;min-width:0}
+#pv{flex:0 0 46%;position:sticky;top:110px;height:calc(100vh - 130px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+#pv iframe{width:100%;height:100%;border:0}
+@media(max-width:1000px){#pv{position:fixed;inset:110px 10px 10px;flex:none;height:auto;z-index:4;box-shadow:0 10px 50px rgba(0,0,0,.25)}}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.card h3{margin:0 0 12px;font-size:16px;color:var(--navy)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--mute);font-size:13px}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.langs button{border:0;background:none;padding:6px 14px;font-weight:600;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tool input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.field{margin-bottom:12px}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-bottom:4px}
+.field label a{color:var(--navy);cursor:pointer}
+/* messages */
+.msg{border-left:4px solid transparent}
+.msg.unread{border-left-color:var(--cy)}
+.msg .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.msg .who{font-weight:700;font-size:16px}
+.msg .meta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0;font-size:14px}
+.msg .meta a{color:var(--navy)}
+.msg .text{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+/* sections */
+.sec{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.sec.off{opacity:.55}
+.sec .nm{flex:1;min-width:0}
+.sec .nm small{display:block;color:var(--mute)}
+.ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;display:inline-grid;place-items:center}
+.switch{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.im{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.im .pic{aspect-ratio:4/3;background:#E8EEF2 center/contain no-repeat}
+.im .b{padding:10px;display:flex;flex-direction:column;gap:8px}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(14,27,44,.45)}
+dialog .in{padding:22px;overflow:auto;max-height:calc(90vh - 70px)}
+dialog .ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:20}
+.demo{background:#FFF4D6;color:#6B4E00;padding:8px 18px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <form id="lf">
+    <h1>1tap admin</h1>
+    <p>Sign in to edit the website and read messages.</p>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="bar">
+      <b>1tap <span>admin</span></b>
+      <span id="state"></span>
+      <button class="btn ghost sm" id="pvBtn" style="color:#fff;border-color:rgba(255,255,255,.35)">Show preview</button>
+      <button class="btn cy" id="save" disabled>Save &amp; publish</button>
+      <a class="btn ghost sm" href="/" target="_blank" style="color:#fff;border-color:rgba(255,255,255,.35);text-decoration:none">Open site</a>
+      <button class="btn ghost sm" id="logout" style="color:#fff;border-color:rgba(255,255,255,.35)">Sign out</button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-t="messages" aria-selected="true">Messages<span class="badge" id="unread" hidden></span></button>
+      <button role="tab" data-t="texts">Texts</button>
+      <button role="tab" data-t="sections">Sections</button>
+      <button role="tab" data-t="images">Images</button>
+      <button role="tab" data-t="links">Social links</button>
+      <button role="tab" data-t="history">History</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main>
+      <section data-p="messages">
+        <div class="tool">
+          <label class="switch"><input type="checkbox" id="onlyUnread"> Only unread</label>
+          <span style="flex:1"></span>
+          <button class="btn ghost sm" id="csv">Download as spreadsheet (CSV)</button>
+          <button class="btn ghost sm" id="reload">Refresh</button>
+        </div>
+        <div id="msgs"></div>
+      </section>
+
+      <section data-p="texts" hidden>
+        <div class="tool">
+          <div class="langs" data-lg></div>
+          <input type="search" id="q" placeholder="Search text…">
+        </div>
+        <p class="muted" style="margin-top:-6px">Every text on the site, grouped by section. Changed fields are highlighted. Leave a field as it is to keep the original text.</p>
+        <div id="texts"></div>
+      </section>
+
+      <section data-p="sections" hidden>
+        <div class="tool">
+          <button class="btn" id="addSec">+ Add a section</button>
+          <span class="muted">Use the arrows to change the order. Hidden sections stay saved and can be shown again.</span>
+        </div>
+        <div id="secs"></div>
+      </section>
+
+      <section data-p="images" hidden>
+        <p class="muted">Replace any picture on the site. Big photos are shrunk automatically before upload.</p>
+        <div class="grid" id="imgs"></div>
+      </section>
+
+      <section data-p="links" hidden>
+        <div class="card">
+          <h3>Social links</h3>
+          <div class="field"><label for="s_li">LinkedIn page link</label><input type="url" id="s_li" placeholder="https://www.linkedin.com/company/…"></div>
+          <div class="field"><label for="s_ig">Instagram link</label><input type="url" id="s_ig" placeholder="https://www.instagram.com/…"></div>
+          <div class="field"><label for="s_wa">WhatsApp number</label><input type="text" id="s_wa" placeholder="+374 XX XXX XXX"><span class="muted">Type the number with country code. It becomes a WhatsApp chat link.</span></div>
+        </div>
+      </section>
+
+      <section data-p="history" hidden>
+        <p class="muted">The last 10 saved versions. Restoring loads that version into the editor; press "Save &amp; publish" to make it live.</p>
+        <div id="hist"></div>
+      </section>
+    </main>
+    <div id="pv" hidden><iframe id="pvf" title="Site preview"></iframe></div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="df">
+    <div class="in">
+      <h3 style="margin:0 0 6px;color:var(--navy)" id="dt">New section</h3>
+      <div class="row" style="margin-bottom:14px"><div class="langs" data-lg></div><span class="muted">Fill in each language. Empty languages show English.</span></div>
+      <div class="two">
+        <div class="field"><label>Look</label><select id="d_style"><option value="lt">Light grey band</option><option value="dk">Dark navy band</option><option value="plain">Plain (white)</option></select></div>
+        <div class="field"><label>Small label above title</label><input type="text" data-ml="label"></div>
+      </div>
+      <div class="field"><label>Title</label><input type="text" data-ml="title"></div>
+      <div class="field"><label>Text</label><textarea rows="4" data-ml="body"></textarea></div>
+      <div class="two">
+        <div class="field"><label>Button text (optional)</label><input type="text" data-ml="btnText"></div>
+        <div class="field"><label>Button link</label><input type="text" id="d_url" placeholder="https://… or #contact"></div>
+      </div>
+      <div class="field"><label>Picture (optional)</label>
+        <div class="row"><img id="d_imgp" alt="" style="max-height:70px;border-radius:8px" hidden><input type="file" accept="image/*" id="d_file"><button type="button" class="btn red sm" id="d_imgx" hidden>Remove picture</button></div>
+      </div>
+      <div class="two">
+        <label class="switch"><input type="checkbox" id="d_nav"> Show in the top menu</label>
+        <div class="field"><label>Menu name</label><input type="text" data-ml="navLabel"></div>
+      </div>
+      <p class="err" id="derr"></p>
+    </div>
+    <div class="ft"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" id="dok" value="ok">Done</button></div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LANGS = [['en', 'EN'], ['hy', 'ՀԱՅ'], ['ru', 'РУ']];
+const NAMES = { how: 'How it works', solutions: 'Our solutions', reviews: 'NFC for Reviews', stickers: 'NFC Stickers', cashback: 'Cashback', why: 'Why 1tap', calc: 'Cashback calculator', who: "Who it's for", contact: 'Contact & form', _head: 'Top of page (menu & hero)', _foot: 'Footer', _other: 'Messages, buttons & other' };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.flat().forEach((k) => k != null && e.append(k)); return e; };
+const toast = (t) => { const d = el('div', { className: 'toast', textContent: t }); document.body.append(d); setTimeout(() => d.remove(), 2600); };
+
+let D = { T: {}, groups: [], builtins: [], images: [] }; // defaults from the live page
+let saved = {}, draft = {}, lang = 'en', msgs = [];
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== '/api/login') { showLogin(); throw new Error(j.error || 'Signed out'); }
+  if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
+  return j;
+}
+
+/* ---------- read the site's own texts, sections and pictures ---------- */
+async function loadDefaults() {
+  const html = await (await fetch('/index.html', { cache: 'no-cache' })).text();
+  const m = html.match(/const T=(\{.*?\});\s*\n/s);
+  D.T = m ? JSON.parse(m[1]) : { en: {} };
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const main = doc.querySelector('main');
+  D.builtins = [...main.children].filter((e) => e.id).map((e) => e.id);
+  const seen = new Set(), groups = [];
+  const add = (id, root) => {
+    const keys = [];
+    root && root.querySelectorAll('[data-i]').forEach((e) => { const k = e.dataset.i; if (!seen.has(k) && D.T.en[k] != null) { seen.add(k); keys.push(k); } });
+    if (keys.length) groups.push({ id, keys });
+  };
+  const hero = main.querySelector('.hero');
+  const head = doc.createElement('div'); [doc.querySelector('header'), hero].forEach((n) => n && head.append(n.cloneNode(true)));
+  add('_head', head);
+  D.builtins.forEach((id) => add(id, main.querySelector('#' + CSS.escape(id))));
+  add('_foot', doc.querySelector('footer'));
+  const rest = Object.keys(D.T.en).filter((k) => !seen.has(k) && !['theme', 'lang'].includes(k));
+  if (rest.length) groups.push({ id: '_other', keys: rest });
+  D.groups = groups;
+  const imgs = new Map();
+  doc.querySelectorAll('img[src]').forEach((i) => { const s = i.getAttribute('src'); if (!/^(data:|https?:)/.test(s) && !imgs.has(s)) imgs.set(s, i.getAttribute('alt') || ''); });
+  D.images = [...imgs];
+  // The live form now really sends, so show the new default for that text.
+  const SENT = { en: 'Thank you! We received your message and will contact you soon.', hy: 'Շնորհակալություն։ Մենք ստացանք ձեր հաղորդագրությունը և շուտով կկապվենք ձեզ հետ։', ru: 'Спасибо! Мы получили ваше сообщение и скоро с вами свяжемся.' };
+  for (const [l] of LANGS) if (D.T[l]) D.T[l].f_ok = SENT[l];
+}
+
+/* ---------- draft state ---------- */
+const clone = (o) => JSON.parse(JSON.stringify(o || {}));
+function norm(c) {
+  c = clone(c);
+  c.text = c.text || {}; for (const [l] of LANGS) c.text[l] = c.text[l] || {};
+  c.custom = c.custom || {}; c.hidden = c.hidden || []; c.images = c.images || {}; c.social = c.social || {};
+  const ids = [...D.builtins, ...Object.keys(c.custom)];
+  c.order = (c.order || []).filter((id) => ids.includes(id));
+  ids.forEach((id) => { if (c.order.includes(id)) return; const at = c.order.indexOf('contact'); if (id.startsWith('c_') && at >= 0) c.order.splice(at, 0, id); else c.order.push(id); });
+  delete c.updatedAt;
+  return c;
+}
+const dirty = () => JSON.stringify(norm(draft)) !== JSON.stringify(norm(saved));
+function changed() {
+  const d = dirty();
+  $('#save').disabled = !d;
+  $('#state').textContent = d ? 'Unsaved changes' : saved.updatedAt ? 'Saved ' + new Date(saved.updatedAt).toLocaleString() : 'No edits saved yet';
+  sendPreview();
+}
+window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+$('#save').onclick = async () => {
+  $('#save').disabled = true;
+  try {
+    const out = norm(draft);
+    // Drop text that is the same as the design's text.
+    for (const [l] of LANGS) for (const k of Object.keys(out.text[l])) if (out.text[l][k] === (D.T[l] || {})[k] || out.text[l][k] === '') delete out.text[l][k];
+    const r = await api('/api/content', { method: 'PUT', body: JSON.stringify(out) });
+    saved = { ...out, updatedAt: r.updatedAt }; draft = clone(out);
+    toast('Saved. The site updates within a few seconds.');
+    renderAll();
+  } catch (e) { toast(e.message); }
+  changed();
+};
+
+/* ---------- tabs ---------- */
+$$('nav.tabs button').forEach((b) => b.onclick = () => {
+  $$('nav.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+  $$('main > section').forEach((s) => s.hidden = s.dataset.p !== b.dataset.t);
+  if (b.dataset.t === 'history') loadHistory();
+});
+function langSwitch(box, onChange) {
+  box.innerHTML = '';
+  LANGS.forEach(([l, n]) => box.append(el('button', { type: 'button', textContent: n, onclick: () => { lang = l; $$('[data-lg]').forEach((b) => $$('button', b).forEach((x, i) => x.setAttribute('aria-pressed', LANGS[i][0] === lang))); onChange(); } })));
+  $$('button', box).forEach((x, i) => x.setAttribute('aria-pressed', LANGS[i][0] === lang));
+}
+
+/* ---------- messages ---------- */
+async function loadMsgs() {
+  try { msgs = await api('/api/messages'); } catch (e) { $('#msgs').innerHTML = ''; $('#msgs').append(el('p', { className: 'empty', textContent: e.message })); return; }
+  renderMsgs();
+}
+function renderMsgs() {
+  const box = $('#msgs'); box.innerHTML = '';
+  const un = msgs.filter((m) => !m.read).length;
+  $('#unread').hidden = !un; $('#unread').textContent = un;
+  const list = $('#onlyUnread').checked ? msgs.filter((m) => !m.read) : msgs;
+  if (!list.length) { box.append(el('p', { className: 'empty', textContent: msgs.length ? 'No unread messages.' : 'No messages yet. When someone sends the contact form, it shows up here.' })); return; }
+  const INT = { reviews: 'NFC for Reviews', stickers: 'NFC Stickers', cashback: 'Cashback Software', all: 'All solutions' };
+  for (const m of list) {
+    const digits = (m.phone || '').replace(/[^\d]/g, '');
+    const meta = el('div', { className: 'meta' },
+      m.phone ? el('a', { href: 'tel:' + m.phone.replace(/[^\d+]/g, ''), textContent: '📞 ' + m.phone }) : null,
+      digits.length >= 8 ? el('a', { href: 'https://wa.me/' + digits, target: '_blank', rel: 'noopener', textContent: 'WhatsApp' }) : null,
+      m.email ? el('a', { href: 'mailto:' + m.email, textContent: '✉️ ' + m.email }) : null,
+      m.interest ? el('span', { textContent: 'Interested in: ' + (INT[m.interest] || m.interest) }) : null,
+      m.lang ? el('span', { className: 'muted', textContent: 'Site language: ' + m.lang.toUpperCase() }) : null);
+    const card = el('div', { className: 'card msg' + (m.read ? '' : ' unread') },
+      el('div', { className: 'top' },
+        el('div', {}, el('div', { className: 'who', textContent: m.name + (m.business ? ' · ' + m.business : '') })),
+        el('span', { className: 'muted', textContent: new Date(m.at).toLocaleString() })),
+      meta,
+      m.message ? el('div', { className: 'text', textContent: m.message }) : null,
+      el('div', { className: 'row' },
+        el('button', { className: 'btn ghost sm', textContent: m.read ? 'Mark as unread' : 'Mark as read', onclick: async () => { try { Object.assign(m, await api('/api/messages', { method: 'PATCH', body: JSON.stringify({ id: m.id, read: !m.read }) })); renderMsgs(); } catch (e) { toast(e.message); } } }),
+        el('button', { className: 'btn red sm', textContent: 'Delete', onclick: async () => { if (!confirm('Delete this message from ' + m.name + '? This cannot be undone.')) return; try { await api('/api/messages?id=' + encodeURIComponent(m.id), { method: 'DELETE' }); msgs = msgs.filter((x) => x !== m); renderMsgs(); } catch (e) { toast(e.message); } } })));
+    box.append(card);
+  }
+}
+$('#onlyUnread').onchange = renderMsgs;
+$('#reload').onclick = loadMsgs;
+$('#csv').onclick = () => {
+  const cols = ['at', 'name', 'business', 'phone', 'email', 'interest', 'message', 'lang', 'read'];
+  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '﻿' + [cols.join(','), ...msgs.map((m) => cols.map((c) => q(m[c])).join(','))].join('\r\n');
+  const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: '1tap-messages.csv' }); a.click();
+};
+
+/* ---------- texts ---------- */
+function renderTexts() {
+  const box = $('#texts'); box.innerHTML = '';
+  const q = $('#q').value.trim().toLowerCase();
+  for (const g of D.groups) {
+    const card = el('div', { className: 'card' }, el('h3', { textContent: NAMES[g.id] || g.id }));
+    let n = 0;
+    for (const k of g.keys) {
+      const def = (D.T[lang] || {})[k] ?? D.T.en[k] ?? '';
+      const cur = draft.text[lang][k] ?? def;
+      if (q && !(cur + ' ' + def + ' ' + D.T.en[k]).toLowerCase().includes(q)) continue;
+      n++;
+      const long = def.length > 70 || cur.length > 70;
+      const inp = el(long ? 'textarea' : 'input', { value: cur, rows: Math.min(6, Math.ceil(def.length / 70)) });
+      if (!long) inp.type = 'text';
+      const mark = () => inp.classList.toggle('edited', draft.text[lang][k] != null && draft.text[lang][k] !== def);
+      const reset = el('a', { textContent: 'Restore original', onclick: () => { delete draft.text[lang][k]; inp.value = def; mark(); reset.hidden = true; changed(); } });
+      reset.hidden = !(draft.text[lang][k] != null && draft.text[lang][k] !== def);
+      inp.oninput = () => { if (inp.value === def) delete draft.text[lang][k]; else draft.text[lang][k] = inp.value; mark(); reset.hidden = inp.value === def; changed(); };
+      mark();
+      card.append(el('div', { className: 'field' }, el('label', {}, el('span', { textContent: lang === 'en' ? '' : 'EN: ' + D.T.en[k] }), reset), inp));
+    }
+    if (n) box.append(card);
+  }
+  if (!box.children.length) box.append(el('p', { className: 'empty', textContent: 'Nothing matches.' }));
+}
+$('#q').oninput = renderTexts;
+
+/* ---------- sections ---------- */
+const secName = (id) => draft.custom[id] ? ((draft.custom[id].title || {}).en || (draft.custom[id].label || {}).en || 'Untitled section') : (NAMES[id] || id);
+function renderSecs() {
+  const box = $('#secs'); box.innerHTML = '';
+  const hero = el('div', { className: 'sec' }, el('div', { className: 'nm', innerHTML: '<b>Top of page (hero)</b><small>Always first</small>' }));
+  box.append(hero);
+  draft.order.forEach((id, i) => {
+    const custom = !!draft.custom[id], off = draft.hidden.includes(id);
+    const move = (d) => { const o = draft.order; [o[i], o[i + d]] = [o[i + d], o[i]]; renderSecs(); changed(); };
+    const tog = el('input', { type: 'checkbox', checked: !off, onchange: () => { draft.hidden = tog.checked ? draft.hidden.filter((x) => x !== id) : [...draft.hidden, id]; renderSecs(); changed(); } });
+    box.append(el('div', { className: 'sec' + (off ? ' off' : '') },
+      el('div', { className: 'nm' }, el('b', { textContent: secName(id) }), el('small', { textContent: custom ? 'Your section' : 'Built-in section' + (off ? ' · hidden' : '') })),
+      el('button', { className: 'ico', title: 'Move up', textContent: '↑', disabled: i === 0, onclick: () => move(-1) }),
+      el('button', { className: 'ico', title: 'Move down', textContent: '↓', disabled: i === draft.order.length - 1, onclick: () => move(1) }),
+      el('label', { className: 'switch' }, tog, 'Show'),
+      custom ? el('button', { className: 'btn ghost sm', textContent: 'Edit', onclick: () => editSec(id) }) : el('button', { className: 'btn ghost sm', textContent: 'Edit texts', onclick: () => { $('[data-t=texts]').click(); $('#q').value = ''; renderTexts(); } }),
+      custom ? el('button', { className: 'btn red sm', textContent: 'Remove', onclick: () => { if (!confirm('Remove the section "' + secName(id) + '"? You can still undo this until you save.')) return; delete draft.custom[id]; draft.order = draft.order.filter((x) => x !== id); draft.hidden = draft.hidden.filter((x) => x !== id); renderSecs(); changed(); } }) : null));
+  });
+}
+let editing = null, dImg = '';
+function editSec(id) {
+  editing = id;
+  const s = id ? clone(draft.custom[id]) : { style: 'lt' };
+  $('#dt').textContent = id ? 'Edit section' : 'New section';
+  $('#d_style').value = s.style || 'lt'; $('#d_url').value = s.btnUrl || ''; $('#d_nav').checked = !!s.nav; dImg = s.img || '';
+  $('#d_file').value = ''; $('#derr').textContent = '';
+  const ml = {}; $$('[data-ml]').forEach((i) => ml[i.dataset.ml] = clone(s[i.dataset.ml]));
+  const fill = () => $$('[data-ml]').forEach((i) => { i.value = (ml[i.dataset.ml] || {})[lang] || ''; i.placeholder = lang !== 'en' ? (ml[i.dataset.ml] || {}).en || '' : ''; });
+  $$('[data-ml]').forEach((i) => i.oninput = () => { (ml[i.dataset.ml] = ml[i.dataset.ml] || {})[lang] = i.value; });
+  langSwitch($('#dlg [data-lg]'), fill); fill();
+  const showImg = () => { $('#d_imgp').hidden = $('#d_imgx').hidden = !dImg; if (dImg) $('#d_imgp').src = dImg; };
+  showImg();
+  $('#d_imgx').onclick = () => { dImg = ''; showImg(); };
+  $('#d_file').onchange = async () => { const f = $('#d_file').files[0]; if (!f) return; $('#derr').textContent = 'Uploading…'; try { dImg = await upload(f); $('#derr').textContent = ''; showImg(); } catch (e) { $('#derr').textContent = e.message; } };
+  $('#dlg').onclose = () => {
+    if ($('#dlg').returnValue !== 'ok') return;
+    const out = { style: $('#d_style').value, btnUrl: $('#d_url').value.trim(), nav: $('#d_nav').checked, img: dImg };
+    Object.assign(out, ml);
+    const nid = editing || 'c_' + Date.now().toString(36);
+    draft.custom[nid] = out;
+    if (!editing) { const at = draft.order.indexOf('contact'); draft.order.splice(at < 0 ? draft.order.length : at, 0, nid); }
+    renderSecs(); changed();
+  };
+  $('#dlg').returnValue = ''; $('#dlg').showModal();
+}
+$('#addSec').onclick = () => editSec(null);
+/* ---------- images ---------- */
+async function shrink(file) {
+  if (!/^image\//.test(file.type)) throw new Error('Please choose an image file.');
+  if (file.type === 'image/gif' || file.type === 'image/svg+xml') throw new Error('Please use a JPG, PNG or WebP picture.');
+  const bmp = await createImageBitmap(file);
+  const max = 1800, r = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = el('canvas', { width: Math.round(bmp.width * r), height: Math.round(bmp.height * r) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  let url = file.type === 'image/png' ? c.toDataURL('image/png') : '';
+  if (!url || url.length > 1_400_000) url = c.toDataURL('image/webp', 0.86);
+  if (!url.startsWith('data:image/webp') && !url.startsWith('data:image/png')) url = c.toDataURL('image/jpeg', 0.86);
+  for (let q = 0.75; url.length > 2_500_000 && q > 0.3; q -= 0.15) url = c.toDataURL('image/jpeg', q);
+  return url;
+}
+async function upload(file) {
+  const data = await shrink(file);
+  return (await api('/api/media', { method: 'POST', body: JSON.stringify({ data }) })).url;
+}
+function renderImgs() {
+  const box = $('#imgs'); box.innerHTML = '';
+  for (const [file, alt] of D.images) {
+    const cur = draft.images[file] || '/' + file;
+    const pic = el('div', { className: 'pic' }); pic.style.backgroundImage = 'url("' + cur.replace(/"/g, '') + '")';
+    const inp = el('input', { type: 'file', accept: 'image/*', hidden: true });
+    const st = el('span', { className: 'muted' });
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; st.textContent = 'Uploading…'; try { draft.images[file] = await upload(f); renderImgs(); changed(); } catch (e) { st.textContent = e.message; } };
+    box.append(el('div', { className: 'im' }, pic, el('div', { className: 'b' },
+      el('span', { className: 'muted', textContent: alt || file }),
+      el('div', { className: 'row' },
+        el('button', { className: 'btn sm', textContent: 'Replace', onclick: () => inp.click() }),
+        draft.images[file] ? el('button', { className: 'btn ghost sm', textContent: 'Use original', onclick: () => { delete draft.images[file]; renderImgs(); changed(); } }) : null),
+      inp, st)));
+  }
+}
+
+/* ---------- social links ---------- */
+function renderLinks() {
+  $('#s_li').value = draft.social.li || ''; $('#s_ig').value = draft.social.ig || '';
+  $('#s_wa').value = (draft.social.wa || '').replace('https://wa.me/', draft.social.wa ? '+' : '');
+}
+$('#s_li').oninput = () => { draft.social.li = $('#s_li').value.trim(); changed(); };
+$('#s_ig').oninput = () => { draft.social.ig = $('#s_ig').value.trim(); changed(); };
+$('#s_wa').oninput = () => { const d = $('#s_wa').value.replace(/[^\d]/g, ''); draft.social.wa = d ? 'https://wa.me/' + d : ''; changed(); };
+
+/* ---------- history ---------- */
+async function loadHistory() {
+  const box = $('#hist'); box.innerHTML = '';
+  try {
+    const list = await api('/api/history');
+    if (!list.length) { box.append(el('p', { className: 'empty', textContent: 'No earlier versions yet.' })); return; }
+    list.forEach((v) => box.append(el('div', { className: 'sec' },
+      el('div', { className: 'nm', textContent: v.updatedAt ? new Date(v.updatedAt).toLocaleString() : 'Earlier version' }),
+      el('button', { className: 'btn ghost sm', textContent: 'Restore', onclick: () => { draft = norm(v); renderAll(); changed(); toast('Loaded. Press "Save & publish" to make it live.'); } }))));
+  } catch (e) { box.append(el('p', { className: 'empty', textContent: e.message })); }
+}
+
+/* ---------- preview ---------- */
+let pvReady = false;
+function sendPreview() { if (pvReady) $('#pvf').contentWindow.postMessage({ type: 'tap-preview', content: norm(draft) }, location.origin); }
+window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'tap-preview-ready') { pvReady = true; sendPreview(); } });
+$('#pvBtn').onclick = () => {
+  const pv = $('#pv'); pv.hidden = !pv.hidden;
+  $('#pvBtn').textContent = pv.hidden ? 'Show preview' : 'Hide preview';
+  if (!pv.hidden && !$('#pvf').src) $('#pvf').src = '/?tap-preview=1';
+};
+
+/* ---------- start ---------- */
+function renderAll() {
+  draft = norm(draft);
+  langSwitch($('section[data-p=texts] [data-lg]'), renderTexts);
+  renderTexts(); renderSecs(); renderImgs(); renderLinks(); changed();
+}
+function showLogin() { $('#app').hidden = true; $('#login').hidden = false; $('#pw').focus(); }
+async function start() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  try { await loadDefaults(); } catch (e) { toast('Could not read the site page: ' + e.message); }
+  try { saved = await api('/api/content'); } catch (e) { saved = {}; toast(e.message); }
+  draft = norm(saved);
+  renderAll(); loadMsgs();
+}
+$('#lf').onsubmit = async (e) => {
+  e.preventDefault(); $('#lerr').textContent = '';
+  try { await api('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) }); $('#pw').value = ''; start(); }
+  catch (er) { $('#lerr').textContent = er.message; }
+};
+$('#logout').onclick = async () => { if (dirty() && !confirm('You have unsaved changes. Sign out anyway?')) return; await api('/api/login', { method: 'DELETE' }).catch(() => {}); saved = draft = {}; showLogin(); };
+api('/api/login').then((r) => (r.admin ? start() : showLogin())).catch(showLogin);
+})();
+</script>
+</body>
+</html>

@@ -1,317 +1,440 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>1tap.am — Smart NFC Solutions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1tap · Grow, tap by tap</title>
+<meta name="claude:search" content="Website for 1tap, smart NFC tools for cafés, restaurants, hotels and service businesses: NFC review cards, NFC menu stickers and Wallet cashback software. Visitors switch between English, Armenian and Russian and between light and dark mode, read how a tap opens a review page, menu or loyalty card, estimate cashback with a calculator, and contact the team. Spacious navy and cyan brand design with rounded inset panels and NFC wave arcs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sf:#EEF3F2;--sf2:#DCE6E5;--pale:#DCE6E5;--ink:#0E2440;--mute:#4F6377;--line:#D5E0DF;--navy:#173F6E;--navy2:#133A66;--acc:#1C7F8F;--cy:#4AC5D4;--onN:#EAF3F7;--onNm:#B3C8DA;color-scheme:light}
+:root[data-mode=dark]{--bg:#081525;--sf:#0E1F33;--sf2:#14294A;--pale:#0E1F33;--ink:#E6EEF6;--mute:#97AABD;--line:#1C3352;--navy:#173F6E;--navy2:#0F2D52;--acc:#4AC5D4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,'Noto Sans Armenian',system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+:lang(hy) body,:lang(hy) h1,:lang(hy) h2,:lang(hy) h3{font-family:'Noto Sans Armenian',Outfit,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+h1,h2,h3{font-family:Outfit,Manrope,'Noto Sans Armenian',sans-serif;margin:0;line-height:1.08;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:21px;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
+section{padding-top:clamp(140px,18vw,260px)}
+.lbl{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:18px}
+.lbl svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--cy);color:#0B1F38;text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.more{color:var(--acc);font-weight:600;text-decoration:none}
+.more::after{content:"›";margin-left:6px;font-size:1.25em;line-height:1}
+.more:hover{text-decoration:underline}
+.ph{position:relative;overflow:hidden;background:var(--sf2)}
+.ph img{width:100%;height:100%;object-fit:cover;position:relative}
+.ph[data-l]::before{content:attr(data-l);position:absolute;left:18px;bottom:16px;font-size:13px;color:var(--mute)}
+.ph.miss img{display:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.top{display:flex;align-items:center;gap:20px;height:48px}
+.logo{display:flex;align-items:center;font:800 22px Outfit,sans-serif;letter-spacing:-.04em;text-decoration:none;margin-right:12px}
+.logo img{height:22px;width:auto}.logo .w{display:none}:root[data-mode=dark] .logo .c{display:none}:root[data-mode=dark] .logo .w{display:block}
+.logo .txt b{color:var(--acc)}
+.nbar{flex:1;display:flex;justify-content:center}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;width:100%;max-width:760px;gap:4px;font-size:12.5px;font-weight:500}
+.nbar a{display:flex;align-items:center;height:48px;padding:0 6px;white-space:nowrap;color:var(--ink);opacity:.72;transition:opacity .2s}
+.nbar a:hover,.nbar a.on{opacity:1}
+.nbar a.on{color:var(--acc)}
+.burger{display:none;width:40px;height:40px;border:0;background:none;cursor:pointer;position:relative;color:var(--ink)}
+.burger i{position:absolute;left:11px;right:11px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .3s,top .3s}
+.burger i:first-child{top:16px}.burger i:last-child{top:23px}
+.burger[aria-expanded=true] i:first-child{top:19.5px;transform:rotate(45deg)}.burger[aria-expanded=true] i:last-child{top:19.5px;transform:rotate(-45deg)}
+@media(max-width:1060px){
+.burger{display:block}
+.nbar{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 48px);height:calc(100dvh - 48px);background:var(--bg);display:block;padding:24px clamp(24px,6vw,48px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility 0s .3s;overflow-y:auto}
+.nbar.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+nav ul{flex-direction:column;justify-content:flex-start;max-width:none;gap:0;font-size:clamp(24px,5.5vw,30px);font-weight:700;font-family:Outfit,Manrope,'Noto Sans Armenian',sans-serif;letter-spacing:-.02em}
+.nbar a{height:auto;padding:12px 0;opacity:1}
+body.menu{overflow:hidden}
+}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.langs{display:flex;background:var(--sf);border-radius:999px;padding:4px}
+.langs button{border:0;background:none;color:var(--mute);font:600 12px Inter,'Noto Sans Armenian',sans-serif;min-width:36px;height:28px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.mode{width:36px;height:36px;border-radius:50%;border:0;background:var(--sf);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.mode svg{width:20px;height:20px}
+.mode .sun{display:none}:root[data-mode=dark] .mode .sun{display:block}:root[data-mode=dark] .mode .moon{display:none}
+.top .btn{min-height:34px;padding:0 16px;font-size:13px}
+@media(max-width:560px){.top{gap:10px}}
+/* hero */
+.hero{padding:12px clamp(8px,1.4vw,16px) 0}
+.hbox{position:relative;overflow:hidden;background:var(--pale);border-radius:40px 40px 40px 10px}
+.hbox .wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,190px);display:block}
+.hin{position:relative;max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(18px,4vw,40px) clamp(100px,13vw,180px)}
+.htop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.htop .lead{margin:0 auto 32px!important;max-width:36em}
+.htop .cta{justify-content:center}
+.htop .lbl{justify-content:center}
+.hpic{margin-top:clamp(48px,6vw,80px);border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(14,36,64,.3);position:relative;z-index:1}
+.hpic img{width:100%;height:auto}
+.hcards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:clamp(64px,8vw,104px) auto 0;max-width:980px}
+.hcards img{width:100%;aspect-ratio:2024/1276;border-radius:clamp(12px,1.6vw,22px);box-shadow:0 34px 70px rgba(14,36,64,.3)}
+.hcards img:first-child{transform:rotate(-3deg)}.hcards img:last-child{transform:rotate(3deg) translateY(18px)}
+@media(max-width:560px){.hcards{grid-template-columns:minmax(0,1fr)}.hcards img{transform:none!important}}
+@media(max-width:860px){.htop{grid-template-columns:minmax(0,1fr)}.hpic{border-radius:18px}}
+.hero h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.04em;line-height:.98;color:var(--navy)}
+:root[data-mode=dark] .hero h1{color:#fff}
+.hero h1 span{display:block}
+.hero h1 .b{background:linear-gradient(90deg,var(--navy) 0%,var(--cy) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-mode=dark] .hero h1 .b{background:linear-gradient(90deg,#8FDCE6,var(--cy));-webkit-background-clip:text;background-clip:text}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:32em;margin:0 0 32px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn:not(.ghost){background:var(--navy);color:#fff}
+:root[data-mode=dark] .hero .btn:not(.ghost){background:var(--cy);color:#081525}
+.cards{position:relative;aspect-ratio:1/.9}
+.cards img{position:absolute;width:76%;aspect-ratio:2024/1276;border-radius:18px;box-shadow:0 34px 70px rgba(14,36,64,.35)}
+.cards img:last-child{left:0;bottom:6%;transform:rotate(-7deg);z-index:2}
+.cards img:first-child{right:0;top:4%;transform:rotate(6deg)}
 
-  <meta name="description"
-    content="1tap.am — Smart NFC tapping cards for restaurants, cafes, and personal use. Enhance your networking and business efficiency with lightning-fast contactless sharing.">
-  <meta property="og:title" content="1tap.am — Smart NFC Solutions">
-  <meta property="og:description"
-    content="Enhance your networking and business efficiency with lightning-fast contactless sharing.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://1tap.am">
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,6vw,88px);align-items:start}
+.how .b{color:var(--mute);margin-top:28px;max-width:32em}
+.flow{display:grid;gap:20px}
+.flow div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 18px;align-items:center;background:var(--sf);border-radius:24px 24px 24px 6px;padding:28px 28px}
+.flow i{grid-row:span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--cy);font:800 20px Outfit,sans-serif;font-style:normal}
+.flow p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
+/* solutions overview: big product tiles */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:clamp(64px,8vw,104px)}
+.head.c{justify-content:center;text-align:center}
+.head.c h2{font-size:clamp(40px,6vw,72px);letter-spacing:-.045em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trio a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none;padding:clamp(40px,5vw,60px) 28px 0;border-radius:28px;background:var(--sf);overflow:hidden;transition:transform .3s}
+.trio a:hover{transform:scale(1.015)}
+.trio a.dk{background:var(--navy);color:#fff}
+.trio a.dk p{color:var(--onNm)}.trio a.dk .more{color:var(--cy)}
+.trio h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.03em}
+.trio p{color:var(--mute);font-size:17px;max-width:20em}
+.trio .tv{margin-top:auto;padding-top:36px;width:100%;display:grid;place-items:end center;height:clamp(220px,24vw,300px)}
+.trio .tv img{max-width:86%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.trio .tv img.cd{border-radius:14px;transform:rotate(-5deg) translateY(10px);box-shadow:0 24px 50px rgba(14,36,64,.3);max-width:80%}
+.trio .tv img.ph2{border-radius:18px 18px 0 0;max-width:92%}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
+/* detail rows */
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,8vw,128px);align-items:center}
+.det.rev>.ph{order:2}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:clamp(88px,11vw,152px)}
+.duo .ph{border-radius:28px 28px 28px 8px}
+.gal{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:56px;scrollbar-width:thin}
+.gal img{flex:0 0 min(78%,340px);aspect-ratio:1080/1350;border-radius:22px;scroll-snap-align:start;object-fit:cover}
+.gnav{display:flex;gap:10px;margin-top:20px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.gnav button:hover{background:rgba(255,255,255,.1)}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.det>.ph{aspect-ratio:4/4.4;border-radius:40px 120px 40px 10px}
+.ph.fit{background:var(--pale);display:grid;place-items:center}
+.ph.fit img{width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain}
+.ph.fit .cards img{width:76%;height:auto;max-width:none;max-height:none;object-fit:cover}
+.ph.fit img.card{border-radius:16px;box-shadow:0 30px 60px rgba(14,36,64,.3);transform:rotate(-5deg)}
+.ph.fit img.stk{filter:drop-shadow(0 30px 50px rgba(14,36,64,.35))}
+.det h2{margin-bottom:32px}
+.det .b{color:var(--mute)}
+.ticks{list-style:none;margin:44px 0;padding:0;display:grid;gap:20px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--cy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2306101B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.close{font:700 clamp(20px,2vw,24px)/1.3 Outfit,Manrope,'Noto Sans Armenian',sans-serif;color:var(--acc);letter-spacing:-.02em}
+@media(max-width:860px){.det{grid-template-columns:minmax(0,1fr);gap:64px}.det.rev>.ph{order:0}.det>.ph{aspect-ratio:4/3}}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="/src/styles.css">
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230ea5e9'/><stop offset='50%25' stop-color='%2306b6d4'/><stop offset='100%25' stop-color='%2314b8a6'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='%230f172a'/><path d='M30 50 A 20 20 0 0 1 70 50' stroke='url(%23g)' stroke-width='8' fill='none' stroke-linecap='round'/><path d='M38 58 A 12 12 0 0 1 62 58' stroke='url(%23g)' stroke-width='7' fill='none' stroke-linecap='round'/><circle cx='50' cy='66' r='4' fill='%2306b6d4'/></svg>">
+.band{padding:clamp(120px,15vw,200px) 0;margin-top:clamp(160px,20vw,280px);text-align:center}
+.band.lt{background:var(--sf)}
+.band.dk{background:var(--navy);color:var(--onN)}
+.band.dk .lbl,.band.dk .close{color:var(--cy)}
+.band.dk .b{color:var(--onNm)}
+.band .lbl{justify-content:center}
+.band h2{font-size:clamp(40px,6vw,76px);letter-spacing:-.045em;max-width:14em;margin:0 auto 28px}
+.band .b{max-width:40em;margin:0 auto;font-size:clamp(17px,1.5vw,19px);color:var(--mute)}
+.band .big{margin:clamp(56px,7vw,96px) auto 0;max-width:980px;aspect-ratio:16/9;border-radius:32px}
+.band.dk .big{background:#1E4C80}
+.band .ticks{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));max-width:1100px;margin:clamp(56px,7vw,88px) auto;text-align:left}
+.band .ticks li{background:var(--bg);border-radius:22px;padding:24px 22px;flex-direction:column;gap:14px}
+.band.dk .ticks li{background:rgba(255,255,255,.06);color:#fff}
+.band .close{font-size:clamp(24px,2.6vw,32px)}
+/* cashback panel */
+.cbp{margin-top:clamp(16px,2vw,24px);padding:0 clamp(8px,1.4vw,16px)}
+.cbox{background:var(--navy2);color:var(--onN);border-radius:40px 40px 10px 40px;padding:clamp(104px,14vw,200px) 0}
+.cbox .lbl,.cbox .close{color:var(--cy)}
+.cbox .b{color:var(--onNm)}
+.cbox .det>.ph{background:#1E4C80}
+.pass{width:min(78%,340px);aspect-ratio:1/1.3;border-radius:22px;background:linear-gradient(160deg,#1E4C80,#0F2D52);box-shadow:0 30px 60px rgba(0,0,0,.35);padding:24px;display:flex;flex-direction:column;color:#fff;border:1px solid rgba(255,255,255,.12)}
+.pass img{height:26px;width:auto;align-self:flex-start}
+.pass .bal{margin-top:auto;font:800 clamp(44px,6vw,64px)/1 Outfit,sans-serif;color:var(--cy)}
+.pass .bar{margin-top:22px;height:58px;border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 7px,transparent 7px 11px);opacity:.9}
+.notif{background:rgba(255,255,255,.92);color:#0E2440;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;width:min(92%,420px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.notif i{flex:none;width:42px;height:42px;border-radius:11px;background:var(--navy);display:grid;place-items:center}
+.notif i img{width:28px;height:auto}
+.notif b{display:block;font-size:15px}.notif span{font-size:14px;color:#4F6377}
+.wl .ph.map{display:grid;place-items:center;background:radial-gradient(circle at 50% 58%,rgba(74,197,212,.35) 0 18%,rgba(74,197,212,.12) 18% 34%,transparent 34%),repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.06) 46px 48px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.06) 46px 48px),#123659}
+.cbox .det>.ph[data-l]::before{color:#A9BCCF}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 32px;margin-top:64px;position:relative}
+.tl::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--cy),rgba(95,214,227,.15))}
+.tl div{position:relative}
+.tl i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cy);color:#0B1F38;font:800 18px Outfit,sans-serif;font-style:normal;margin-bottom:18px}
+.tl h3{color:#fff;margin-bottom:6px}
+.tl p{color:var(--onNm);font-size:15.5px}
+@media(max-width:860px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl::before{display:none}}
+@media(max-width:460px){.tl{grid-template-columns:minmax(0,1fr)}}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center;margin-top:clamp(120px,15vw,200px)}
+.wl h3{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.12;color:#fff}
+.wl h3 span{display:block;color:var(--cy)}
+.wl figure{margin:0}
+.wl .ph{aspect-ratio:9/7;border-radius:28px 28px 28px 8px;background:#123659}
+.wl figcaption{font-size:13px;color:var(--onNm);margin-top:12px}
+@media(max-width:860px){.wl{grid-template-columns:minmax(0,1fr)}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.why div{padding:52px 34px;border-left:1px solid var(--line)}
+.why div:first-child{border-left:0}
+.why svg{width:28px;height:28px;color:var(--acc);margin-bottom:18px}
+.why h3{font-size:18px;margin-bottom:8px}
+.why p{color:var(--mute);font-size:15px}
+@media(max-width:1000px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why div{border-left:0;border-top:1px solid var(--line)}.why div:nth-child(even){border-left:1px solid var(--line)}.why div:nth-child(-n+2){border-top:0}}
+@media(max-width:520px){.why{grid-template-columns:minmax(0,1fr)}.why div:nth-child(even){border-left:0}.why div:nth-child(2){border-top:1px solid var(--line)}}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}
+.fields{background:var(--sf);border-radius:28px 28px 28px 8px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.fields label{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;color:var(--mute)}
+.fields input{font:700 28px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;width:100%}
+.fields input:focus{outline:none;border-color:var(--cy)}
+.res{background:var(--navy);color:var(--onN);border-radius:28px 28px 8px 28px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.res span.k{display:block;font-size:14px;color:var(--onNm)}
+.res .v{font:700 30px Outfit,sans-serif;white-space:nowrap}
+.res .net{border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.res .net .v{font-size:clamp(40px,5vw,54px);color:var(--cy);font-weight:800}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* who */
+.chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.chips span{padding:14px 22px;border-radius:999px;border:1.5px solid var(--line);font-weight:500}
+.chips span:last-child{background:var(--sf);border-color:transparent}
+/* contact */
+.ct{padding:clamp(160px,20vw,280px) clamp(8px,1.4vw,16px) clamp(104px,13vw,168px)}
+.ctb{position:relative;overflow:hidden;background:var(--cy);color:#0B1F38;border-radius:40px 40px 40px 10px;padding:clamp(48px,7vw,96px) clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,72px);align-items:start}
+.ctx{position:relative}
+.cf{position:relative;background:var(--bg);color:var(--ink);border-radius:28px 28px 28px 8px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;box-shadow:0 30px 60px rgba(14,36,64,.18)}
+.cf label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--mute)}
+.cf .full{grid-column:1/-1}
+.cf input,.cf select,.cf textarea{font:16px Inter,'Noto Sans Armenian',sans-serif;color:var(--ink);background:var(--sf);border:1.5px solid transparent;border-radius:14px;padding:13px 14px;width:100%;min-height:48px}
+.cf textarea{resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--cy);background:var(--bg)}
+.cf .bad{border-color:#D9534F}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#fs{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.ctb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cf{grid-template-columns:minmax(0,1fr)}}
+.ctb .cw{position:absolute;left:0;bottom:0;width:100%;height:45%}
+.ctb h2{font-size:clamp(38px,5.6vw,72px);max-width:11em;position:relative}
+.ctb p{font-size:18px;margin-top:14px;position:relative}
+.cf .btn{background:var(--navy);color:#fff}
+.sl{margin-top:36px!important;font-size:15px!important;font-weight:600}
+.socs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;position:relative}
+.soc{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:transform .15s}
+.soc:hover{transform:translateY(-2px)}
+.soc svg{width:22px;height:22px}
+.ctb .btn{background:var(--navy);color:#fff;position:relative}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}body{transition:none}}
+</style>
+<script>{let m=null;try{m=localStorage.getItem('1tap-mode')}catch(e){}const t=document.documentElement.dataset.theme;document.documentElement.dataset.mode=m||(t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}</script>
 </head>
-
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8"/><path d="M12 5a10 10 0 0 1 0 14"/><path d="M16 2a14 14 0 0 1 0 20"/></g><circle cx="4" cy="12" r="2" fill="currentColor"/></symbol>
+</defs></svg>
 
-  <!-- Ambient Background Orbs -->
-  <div class="ambient-glow orb-1" aria-hidden="true"></div>
-  <div class="ambient-glow orb-2" aria-hidden="true"></div>
-  <div class="tide-mesh" aria-hidden="true"></div>
+<header><div class="wrap top">
+<a class="logo" href="#top" aria-label="1tap home"><img class="c" src="logo.png" alt="1tap"><img class="w" src="logo-white.png" alt="1tap"></a>
 
-  <!-- Fixed Navigation -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">
-        <img src="/public/assets/1tap Logo A.svg" alt="1tap.am Logo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="logo-text-fallback" style="display:none;">1tap<span class="dot">.am</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#hero">Home</a>
-        <a href="#services">Services</a>
-        <a href="#partners">Partners</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-          class="nav-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg></a>
-        <a href="https://www.linkedin.com/company/1taparmenia" target="_blank" rel="noopener noreferrer"
-          aria-label="LinkedIn" class="nav-social-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="20"
-            height="20">
-            <path
-              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-          </svg></a>
-        <a href="#contact" class="btn-primary-sm">Get Started</a>
-      </div>
-    </div>
-  </nav>
+<nav class="nbar" id="nbar" aria-label="Main"><ul id="navl"><li><a href="#how" data-i="n_how">How it works</a></li><li><a href="#solutions" data-i="sol">Our solutions</a></li><li><a href="#reviews" data-i="n_rev">Reviews</a></li><li><a href="#stickers" data-i="n_stk">Stickers</a></li><li><a href="#cashback" data-i="n_cb">Cashback</a></li><li><a href="#why" data-i="n_why">Why 1tap</a></li><li><a href="#calc" data-i="k_tag">Cashback calculator</a></li><li><a href="#who" data-i="n_who">Who it&#x27;s for</a></li><li><a href="#contact" data-i="n_ct">Contact</a></li></ul></nav>
+<div class="tools">
+<div class="langs" role="group" id="langs"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hy" aria-pressed="false">ՀՅ</button><button type="button" data-l="ru" aria-pressed="false">РУ</button></div>
+<button class="mode" id="mode" type="button"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nbar" aria-label="Menu"><i></i><i></i></button>
+</div>
+</div>
+</header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section id="hero" class="section hero-section">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <h1 class="hero-title">Connect instantly.<br>Grow <span class="gradient-text">effortlessly.</span></h1>
-          <p class="hero-subtitle">1tap is revolutionizing the way businesses and professionals connect. Share your
-            contact info, menus, or portfolio with a single tap using our premium NFC technology.</p>
-          <div class="hero-actions">
-            <a href="#services" class="btn-primary">Explore Packages</a>
-            <a href="#contact" class="btn-secondary">Contact Sales</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="nfc-stage" id="nfc-card-stage">
-            <div class="card-halo-glow"></div>
-            <div class="nfc-card-3d" id="card-element">
-              <div class="card-glass-specular"></div>
-              <div class="card-hologram-mesh"></div>
-              <div class="card-inner">
-                <div class="card-top-row">
-                  <div class="card-minimal-chip"></div>
-                  <div class="contactless-symbol" title="NFC Contactless">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round">
-                      <path d="M8.5 16.5a5 5 0 0 1 0-9" />
-                      <path d="M12 19a8.5 8.5 0 0 0 0-14" />
-                      <path d="M15.5 21.5a12 12 0 0 0 0-19" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-bottom-row">
-                  <div class="card-brand-minimal">
-                    <span class="card-title">1tap<span class="dot">.am</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="tap-ripple-effect" id="tap-ripple"></div>
-              <div class="tap-popup-toast" id="tap-toast">
-                <span class="toast-dot"></span>
-                <span>1tap.am connected</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<main id="top">
+<section class="hero" style="padding-top:12px"><div class="hbox">
+<svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C240 40 480 40 760 120S1180 210 1440 40V200H0Z" fill="var(--cy)"/><path d="M0 160C240 90 480 90 760 160S1180 230 1440 90V200H0Z" fill="var(--navy)"/></svg>
+<div class="hin">
+<div class="htop rv">
+<div><span class="lbl"><svg><use href="#arc"/></svg><span data-i="h_tag">Smart NFC tools for cafés, restaurants, hotels and service businesses.</span></span>
+<h1><span data-i="h_a">Grow,</span><span class="b" data-i="h_b">tap by tap.</span></h1></div>
+<div><p class="lead" data-i="h_lead">1tap helps your business get more reviews, serve guests faster and bring customers back. Everything works with one tap of a phone. Customers don&#x27;t need to download an app or search for anything.</p>
+<div class="cta"><a class="btn" href="#contact" data-i="h_c1">Get started</a><a class="btn ghost" href="#solutions" data-i="h_c2">Our solutions</a></div></div>
+</div>
+<div class="hcards rv"><img src="card-front.jpg" alt="1tap NFC card, front"><img src="card-back.jpg" alt="1tap NFC card, back, listing NFC for Reviews, NFC Stickers and Cashback Software"></div>
+</div>
+</div></section>
 
-    <!-- SERVICES / PACKAGES SECTION -->
-    <section id="services" class="section services-section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Our <span class="gradient-text">Packages</span></h2>
-          <p class="section-description">Tailored NFC solutions for individuals and enterprises.</p>
-        </div>
+<section class="wrap how" id="how">
+<div class="rv"><span class="lbl"><svg><use href="#arc"/></svg><span data-i="w_tag">How 1tap works</span></span><h2 data-i="w_h">One tap. The right page.</h2><p class="b" data-i="w_p">Every modern smartphone can read NFC. When a customer holds their phone near a 1tap card or sticker, the right page opens instantly: your review page, your menu, or your loyalty card. It&#x27;s fast, simple and works on both iPhone and Android.</p></div>
+<div class="flow rv">
+<div><i>1</i><h3 data-i="w_1h">Tap</h3><p data-i="w_1p">A customer holds their phone near a 1tap card or sticker.</p></div>
+<div><i>2</i><h3 data-i="w_2h">Open</h3><p data-i="w_2p">The right page opens instantly, on iPhone and Android.</p></div>
+<div><i>3</i><h3 data-i="w_3h">Done</h3><p data-i="w_3p">Your review page, your menu, or your loyalty card.</p></div>
+</div>
+</section>
 
-        <div class="services-grid">
-          <!-- Personal Card -->
-          <div class="service-card reveal-up">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-            <h3>Personal Card</h3>
-            <p>Digital business card for professionals. Share your contacts, socials, and portfolio with a single tap.
-            </p>
-            <ul class="service-features">
-              <li>Custom profile page</li>
-              <li>Unlimited taps</li>
-              <li>No app required</li>
-            </ul>
-            <a href="#contact" class="service-cta">Get in Touch →</a>
-          </div>
+<section class="wrap" id="solutions">
+<div class="head c rv"><h2 data-i="sol">Our solutions</h2></div>
+<div class="trio rv">
+<a href="#reviews"><h3 data-i="r_tag">NFC for Reviews</h3><p data-i="r_h">More 5-star reviews, with one tap.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img class="cd" src="card-front.jpg" alt=""></div></a>
+<a href="#stickers" class="dk"><h3 data-i="s_tag">NFC Stickers</h3><p data-i="s_h">Your menu and business info on every table.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img src="sticker.png" alt="" style="max-width:68%;transform:translateY(18%)"></div></a>
+<a href="#cashback"><h3 data-i="c_tag">Cashback Software</h3><p data-i="c_h">A loyalty card that lives in your customers&#x27; phones.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img class="ph2" src="wallet.jpg" alt=""></div></a>
+</div>
+</section>
 
-          <!-- Restaurant/Cafe Menu -->
-          <div class="service-card reveal-up" style="transition-delay: 100ms;">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                <line x1="6" y1="1" x2="6" y2="4"></line>
-                <line x1="10" y1="1" x2="10" y2="4"></line>
-                <line x1="14" y1="1" x2="14" y2="4"></line>
-              </svg>
-            </div>
-            <h3>Smart Menu</h3>
-            <p>NFC table stands, cards, stickers and wall plates for restaurants and cafes. Provide instant access to
-              reviews, digital menu, and ordering.</p>
-            <ul class="service-features">
-              <li>Fully custom experience</li>
-              <li>QR code fallback</li>
-              <li>Durable high quality materials</li>
-            </ul>
-            <a href="#contact" class="service-cta">Get in Touch →</a>
-          </div>
+<section class="band lt" id="reviews"><div class="wrap">
+<div class="rv"><span class="lbl">01 · <span data-i="r_tag">NFC for Reviews</span></span>
+<h2 data-i="r_h">More 5-star reviews, with one tap.</h2><p class="b" data-i="r_p">Most happy customers never leave a review because it takes too many steps. With 1tap, they tap their phone on the card and your Google or Yandex review page opens immediately, ready for them to rate and write.</p></div>
+<div class="ph fit big rv"><div class="cards" style="width:70%;aspect-ratio:1/.62"><img src="card-back.jpg" alt="1tap NFC card, back"><img src="card-front.jpg" alt="1tap NFC review card, front"></div></div>
+<ul class="ticks rv"><li data-i="r_1">Opens your review page in one tap</li><li data-i="r_2">Works with Google and Yandex reviews</li><li data-i="r_3">No app, no QR code, no searching</li><li data-i="r_4">Place it at the counter, on tables or at the cash desk, or hand it to customers</li><li data-i="r_5">Helps you stand out in search results and on maps</li></ul>
+<p class="close rv" data-i="r_c">Turn satisfied guests into visible reviews.</p>
+</div></section>
 
-          <!-- Enterprise Solutions -->
-          <div class="service-card reveal-up" style="transition-delay: 200ms;">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-            </div>
-            <h3>Enterprise</h3>
-            <p>Custom NFC solutions for large teams. Bulk card management, custom branding, and analytics.</p>
-            <ul class="service-features">
-              <li>Centralized management</li>
-              <li>Custom NFC cards/tags</li>
-              <li>Advanced analytics</li>
-            </ul>
-            <a href="#contact" class="service-cta">Get in Touch →</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="band dk" id="stickers" style="margin-top:0"><div class="wrap">
+<div class="rv"><span class="lbl">02 · <span data-i="s_tag">NFC Stickers</span></span>
+<h2 data-i="s_h">Your menu and business info on every table.</h2><p class="b" data-i="s_p">Place 1tap NFC stickers on tables, walls, doors or counters. One tap opens your page with your menu, social media, website and contact details. Change the content anytime, and the sticker never needs reprinting.</p></div>
+<div class="ph fit big rv"><img class="stk" src="sticker.png" alt="Round 1tap NFC menu sticker: tap your phone, menu, no app, no QR code"></div>
+<ul class="ticks rv"><li data-i="s_1">Instant access to your menu and links</li><li data-i="s_2">Update content anytime, without reprinting</li><li data-i="s_3">Small, clean and easy to place anywhere</li><li data-i="s_4">Less waiting for guests, less work for staff</li></ul>
+<p class="close rv" data-i="s_c">Everything your guests need, one tap away.</p>
+</div></section>
 
-    <!-- PARTNERS CAROUSEL SECTION -->
-    <section id="partners" class="section partners-section">
-      <div class="container">
-        <p class="partners-label">Trusted by innovative brands</p>
-        <div class="carousel-container">
-          <div class="carousel-track">
-            <!-- Logos repeated for infinite scroll effect -->
-            <div class="carousel-logo"><span>Brand A</span></div>
-            <div class="carousel-logo"><span>Brand B</span></div>
-            <div class="carousel-logo"><span>Brand C</span></div>
-            <div class="carousel-logo"><span>Brand D</span></div>
-            <div class="carousel-logo"><span>Brand E</span></div>
-            <div class="carousel-logo"><span>Brand F</span></div>
-            <div class="carousel-logo"><span>Brand G</span></div>
+<div class="cbp" id="cashback"><div class="cbox"><div class="wrap">
+<div class="det">
+<div class="ph rv" style="aspect-ratio:1080/840"><img src="wallet.jpg" alt="1tap cashback card saved in the phone wallet"></div>
+<div class="rv">
+<span class="lbl">03 · <span data-i="c_tag">Cashback Software</span></span>
+<h2 data-i="c_h">A loyalty card that lives in your customers&#x27; phones.</h2><p class="b" data-i="c_p">Give customers a digital cashback card they save to Apple Wallet or Google Wallet. There&#x27;s no app to download and no plastic card to lose. Customers earn cashback on every purchase, and when they&#x27;re near your business, their phone shows an alert with their balance, an offer or news from you.</p>
+<ul class="ticks"><li data-i="c_1">Works with Apple Wallet and Google Wallet, on iPhone and Android</li><li data-i="c_2">Cashback on every purchase</li><li data-i="c_3">Location-based alerts when customers are nearby</li><li data-i="c_4">Send offers, promotions and news straight to the Wallet card</li><li data-i="c_5">Branded with your logo and colours</li></ul>
+</div>
+</div>
+<div class="duo rv"><div class="ph" style="aspect-ratio:2400/1050;align-self:center"><img src="hero.jpg" alt="1tap cashback stand on a café table next to a phone showing the sign-up form"></div><div class="ph" style="aspect-ratio:700/840"><img src="landing.jpg" alt="Cashback sign-up confirmation with an Add to Apple Wallet button"></div></div>
+<h3 class="rv" style="font-size:clamp(26px,3vw,36px);font-weight:800;margin-top:clamp(120px,15vw,200px);color:#fff" data-i="c_how">How it works</h3>
+<div class="tl rv">
+<div><i>1</i><h3 data-i="c_1h">Add</h3><p data-i="c_1p">The customer adds your cashback card to Apple Wallet or Google Wallet in seconds.</p></div>
+<div><i>2</i><h3 data-i="c_2h">Earn</h3><p data-i="c_2p">Every purchase adds cashback to their card.</p></div>
+<div><i>3</i><h3 data-i="c_3h">Get reminded</h3><p data-i="c_3p">When they&#x27;re nearby, they get a location-based alert.</p></div>
+<div><i>4</i><h3 data-i="c_4h">Return</h3><p data-i="c_4p">They come back to use their cashback and earn more.</p></div>
+</div>
+<div class="gal rv" id="gal" tabindex="0" aria-label="How customers join TapCashback, slides"><img src="th1.jpg" alt="How customers join TapCashback: iPhone and Android, 3% cashback"><img src="th3.jpg" alt="Step: tap the 1tap card or sticker"><img src="th2.jpg" alt="Step: enter your name, surname and phone number"><img src="th4.jpg" alt="Step: add the card to the wallet in seconds"></div>
+<div class="gnav"><button type="button" id="gp" aria-label="Previous">←</button><button type="button" id="gn" aria-label="Next">→</button></div>
+<div class="wl rv">
+<h3><span data-i="c_c1" style="color:#fff">Your customers already carry their wallet.</span><span data-i="c_c2">Now your business is in it.</span></h3>
+<figure><div class="ph" style="aspect-ratio:1080/840"><img src="nearby.jpg" alt="Map around My Cafe with a lock-screen alert about cashback"></div><figcaption data-i="c_cap">A customer comes near the café and gets an alert with their cashback balance.</figcaption></figure>
+</div>
+</div></div></div>
 
-            <!-- Duplicates -->
-            <div class="carousel-logo"><span>Brand A</span></div>
-            <div class="carousel-logo"><span>Brand B</span></div>
-            <div class="carousel-logo"><span>Brand C</span></div>
-            <div class="carousel-logo"><span>Brand D</span></div>
-            <div class="carousel-logo"><span>Brand E</span></div>
-            <div class="carousel-logo"><span>Brand F</span></div>
-            <div class="carousel-logo"><span>Brand G</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="wrap" id="why">
+<div class="head c rv"><h2 data-i="y_h">Why businesses choose 1tap</h2></div>
+<div class="why rv">
+<div><svg><use href="#arc"/></svg><h3 data-i="y_1h">One tap, no apps</h3><p data-i="y_1p">Works instantly on almost any smartphone.</p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><h3 data-i="y_2h">More reviews</h3><p data-i="y_2p">A better reputation on Google and Yandex.</p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h3 data-i="y_3h">Better guest experience</h3><p data-i="y_3p">Menus and info always at hand.</p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><h3 data-i="y_4h">More repeat visits</h3><p data-i="y_4p">Cashback and timely alerts bring customers back.</p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><h3 data-i="y_5h">Everything works together</h3><p data-i="y_5p">Reviews, menus and loyalty in one system.</p></div>
+</div>
+</section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section contact-section">
-      <div class="container contact-container">
+<section class="wrap" id="calc">
+<div class="head rv"><div><span class="lbl"><svg><use href="#arc"/></svg><span data-i="k_tag">Cashback calculator</span></span><h2 data-i="k_h">See what cashback can bring.</h2></div><p style="color:var(--mute)" data-i="k_p">An estimate from your own numbers.</p></div>
+<div class="calc rv">
+<div class="fields">
+<label for="c1"><span data-i="k_f1">Members per month</span><input id="c1" type="number" min="0" value="200" inputmode="numeric"></label>
+<label for="c2"><span data-i="k_f2">Average check, AMD</span><input id="c2" type="number" min="0" value="5000" inputmode="numeric"></label>
+<label for="c3"><span data-i="k_f3">Cashback, %</span><input id="c3" type="number" min="0" max="100" value="3" inputmode="decimal"></label>
+<label for="c4"><span data-i="k_f4">Extra visits / member / month</span><input id="c4" type="number" min="0" step="0.5" value="1" inputmode="decimal"></label>
+</div>
+<div class="res" aria-live="polite">
+<div><span class="k" data-i="k_o1">Revenue from repeat visits / month</span><span class="v"><span id="o1"></span> <span data-i="amd">AMD</span></span></div>
+<div><span class="k" data-i="k_o2">Cashback returned</span><span class="v" style="color:var(--onNm)"><span id="o2"></span> <span data-i="amd">AMD</span></span></div>
+<div class="net"><span class="k" data-i="k_o3">Net / month</span><span class="v"><span id="o3"></span> <span data-i="amd">AMD</span></span></div>
+</div>
+</div>
+</section>
 
-        <div class="contact-info reveal-up">
-          <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
-          <p class="section-description" style="margin-left:0; max-width: 400px; text-align:left;">Ready to upgrade your
-            networking or business operations? Reach out to us today.</p>
+<section class="wrap" id="who">
+<div class="head c rv"><div><span class="lbl" style="justify-content:center"><svg><use href="#arc"/></svg><span data-i="o_tag">Who it&#x27;s for</span></span><h2 data-i="o_h">Made for places people visit.</h2></div></div>
+<div class="chips rv"><span data-i="o_1">Cafés and coffee shops</span><span data-i="o_2">Restaurants and bars</span><span data-i="o_3">Hotels</span><span data-i="o_4">Beauty salons and barbershops</span><span data-i="o_5">Retail stores</span><span data-i="o_6">Any business that serves customers in person</span></div>
+</section>
 
-          <div class="contact-methods">
-            <a href="tel:+37400000000" class="contact-method-card">
-              <div class="cm-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                  </path>
-                </svg>
-              </div>
-              <div class="cm-details">
-                <span class="cm-title">Phone</span>
-                <span class="cm-value">+374 33 073 573</span>
-              </div>
-            </a>
+<section class="ct" id="contact"><div class="ctb rv">
+<svg class="cw" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140C300 60 560 60 840 140S1240 210 1440 90V200H0Z" fill="var(--navy)" opacity=".18"/></svg>
+<div class="ctx"><h2 data-i="t_h">Ready to grow, tap by tap?</h2><p data-i="t_p">Contact us at 1tap.am to get started.</p><p class="sl" data-i="soc">Find us on</p><div class="socs"><a class="soc" href="#" data-soc="li" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-4.5a2.5 2.5 0 0 1 5 0v4.5M10.5 9.5v8" /></svg><span>LinkedIn</span></a><a class="soc" href="#" data-soc="ig" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></svg><span>Instagram</span></a><a class="soc" href="#" data-soc="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>WhatsApp</span></a></div></div>
+<form class="cf" id="cf" novalidate>
+<label><span data-i="f_name">Name</span><input id="fn" name="name" autocomplete="name" required></label>
+<label><span data-i="f_biz">Business name</span><input id="fb" name="business" autocomplete="organization"></label>
+<label><span data-i="f_phone">Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" placeholder="+374"></label>
+<label><span data-i="f_mail">Email</span><input id="fe" name="email" type="email" autocomplete="email"></label>
+<label class="full"><span data-i="f_int">I&#x27;m interested in</span><select id="fi" name="interest"><option value="reviews" data-i="r_tag">NFC for Reviews</option><option value="stickers" data-i="s_tag">NFC Stickers</option><option value="cashback" data-i="c_tag">Cashback Software</option><option value="all" data-i="f_all" selected>All solutions</option></select></label>
+<label class="full"><span data-i="f_msg">Message</span><textarea id="fm" name="message" rows="4"></textarea></label>
+<div class="full fx"><button class="btn" type="submit" data-i="f_send">Send message</button><p id="fs" role="status"></p></div>
+</form>
+</div></section>
+</main>
 
-            <a href="mailto:info@1tap.am" class="contact-method-card">
-              <div class="cm-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <div class="cm-details">
-                <span class="cm-title">Email</span>
-                <span class="cm-value">info@1tap.am</span>
-              </div>
-            </a>
+<footer><div class="wrap">
+<span data-i="f_c">© 2026 1tap</span>
+<div class="fl"><a href="#reviews" data-i="r_tag">NFC for Reviews</a><a href="#stickers" data-i="s_tag">NFC Stickers</a><a href="#cashback" data-i="c_tag">Cashback Software</a><a href="https://1tap.am">1tap.am</a><a href="#" data-soc="li">LinkedIn</a><a href="#" data-soc="ig">Instagram</a><a href="#" data-soc="wa">WhatsApp</a></div>
+</div></footer>
 
-            <a href="https://wa.me/37433073573" target="_blank" class="contact-method-card whatsapp-variant">
-              <div class="cm-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                </svg>
-              </div>
-              <div class="cm-details">
-                <span class="cm-title">WhatsApp</span>
-                <span class="cm-value">Message Us</span>
-              </div>
-            </a>
-          </div>
-        </div>
+<script>{
+const T={"en": {"soc": "Find us on", "f_name": "Name", "f_biz": "Business name", "f_phone": "Phone", "f_mail": "Email", "f_int": "I'm interested in", "f_all": "All solutions", "f_msg": "Message", "f_send": "Send message", "f_ok": "Thank you! This page is a preview, so your message was not sent yet.", "f_err": "Please fill in your name and a phone number or email.", "m_cb": "Cashback", "m_t": "My Cafe", "m_s": "Your cashback is waiting. Drop in today!", "n_how": "How it works", "n_rev": "Reviews", "n_stk": "Stickers", "n_cb": "Cashback", "n_why": "Why 1tap", "n_who": "Who it's for", "n_ct": "Contact", "h_tag": "Smart NFC tools for cafés, restaurants, hotels and service businesses.", "h_a": "Grow,", "h_b": "tap by tap.", "h_lead": "1tap helps your business get more reviews, serve guests faster and bring customers back. Everything works with one tap of a phone. Customers don't need to download an app or search for anything.", "h_c1": "Get started", "h_c2": "Our solutions", "w_tag": "How 1tap works", "w_h": "One tap. The right page.", "w_p": "Every modern smartphone can read NFC. When a customer holds their phone near a 1tap card or sticker, the right page opens instantly: your review page, your menu, or your loyalty card. It's fast, simple and works on both iPhone and Android.", "w_1h": "Tap", "w_1p": "A customer holds their phone near a 1tap card or sticker.", "w_2h": "Open", "w_2p": "The right page opens instantly, on iPhone and Android.", "w_3h": "Done", "w_3p": "Your review page, your menu, or your loyalty card.", "sol": "Our solutions", "more": "Learn more", "r_tag": "NFC for Reviews", "r_h": "More 5-star reviews, with one tap.", "r_p": "Most happy customers never leave a review because it takes too many steps. With 1tap, they tap their phone on the card and your Google or Yandex review page opens immediately, ready for them to rate and write.", "r_1": "Opens your review page in one tap", "r_2": "Works with Google and Yandex reviews", "r_3": "No app, no QR code, no searching", "r_4": "Place it at the counter, on tables or at the cash desk, or hand it to customers", "r_5": "Helps you stand out in search results and on maps", "r_c": "Turn satisfied guests into visible reviews.", "s_tag": "NFC Stickers", "s_h": "Your menu and business info on every table.", "s_p": "Place 1tap NFC stickers on tables, walls, doors or counters. One tap opens your page with your menu, social media, website and contact details. Change the content anytime, and the sticker never needs reprinting.", "s_1": "Instant access to your menu and links", "s_2": "Update content anytime, without reprinting", "s_3": "Small, clean and easy to place anywhere", "s_4": "Less waiting for guests, less work for staff", "s_c": "Everything your guests need, one tap away.", "c_tag": "Cashback Software", "c_h": "A loyalty card that lives in your customers' phones.", "c_p": "Give customers a digital cashback card they save to Apple Wallet or Google Wallet. There's no app to download and no plastic card to lose. Customers earn cashback on every purchase, and when they're near your business, their phone shows an alert with their balance, an offer or news from you.", "c_how": "How it works", "c_1h": "Add", "c_1p": "The customer adds your cashback card to Apple Wallet or Google Wallet in seconds.", "c_2h": "Earn", "c_2p": "Every purchase adds cashback to their card.", "c_3h": "Get reminded", "c_3p": "When they're nearby, they get a location-based alert.", "c_4h": "Return", "c_4p": "They come back to use their cashback and earn more.", "c_1": "Works with Apple Wallet and Google Wallet, on iPhone and Android", "c_2": "Cashback on every purchase", "c_3": "Location-based alerts when customers are nearby", "c_4": "Send offers, promotions and news straight to the Wallet card", "c_5": "Branded with your logo and colours", "c_c1": "Your customers already carry their wallet.", "c_c2": "Now your business is in it.", "c_cap": "A customer comes near the café and gets an alert with their cashback balance.", "y_h": "Why businesses choose 1tap", "y_1h": "One tap, no apps", "y_1p": "Works instantly on almost any smartphone.", "y_2h": "More reviews", "y_2p": "A better reputation on Google and Yandex.", "y_3h": "Better guest experience", "y_3p": "Menus and info always at hand.", "y_4h": "More repeat visits", "y_4p": "Cashback and timely alerts bring customers back.", "y_5h": "Everything works together", "y_5p": "Reviews, menus and loyalty in one system.", "k_tag": "Cashback calculator", "k_h": "See what cashback can bring.", "k_p": "An estimate from your own numbers.", "k_f1": "Members per month", "k_f2": "Average check, AMD", "k_f3": "Cashback, %", "k_f4": "Extra visits / member / month", "k_o1": "Revenue from repeat visits / month", "k_o2": "Cashback returned", "k_o3": "Net / month", "amd": "AMD", "o_tag": "Who it's for", "o_h": "Made for places people visit.", "o_1": "Cafés and coffee shops", "o_2": "Restaurants and bars", "o_3": "Hotels", "o_4": "Beauty salons and barbershops", "o_5": "Retail stores", "o_6": "Any business that serves customers in person", "t_h": "Ready to grow, tap by tap?", "t_p": "Contact us at 1tap.am to get started.", "t_b": "Go to 1tap.am", "f_c": "© 2026 1tap", "theme": "Switch light or dark mode", "lang": "Language"}, "ru": {"soc": "Мы в соцсетях", "f_name": "Имя", "f_biz": "Название бизнеса", "f_phone": "Телефон", "f_mail": "Эл. почта", "f_int": "Меня интересует", "f_all": "Все решения", "f_msg": "Сообщение", "f_send": "Отправить", "f_ok": "Спасибо! Это предварительная версия страницы, поэтому сообщение пока не отправлено.", "f_err": "Укажите имя и телефон или эл. почту.", "m_cb": "Кэшбэк", "m_t": "My Cafe", "m_s": "Ваш кэшбэк ждёт вас. Заходите сегодня!", "n_how": "Как это работает", "n_rev": "Отзывы", "n_stk": "Стикеры", "n_cb": "Кэшбэк", "n_why": "Почему 1tap", "n_who": "Для кого", "n_ct": "Связаться", "h_tag": "Умные NFC-решения для кафе, ресторанов, отелей и сферы услуг.", "h_a": "Растите,", "h_b": "касание за касанием.", "h_lead": "1tap помогает вашему бизнесу получать больше отзывов, быстрее обслуживать гостей и возвращать клиентов. Всё работает одним касанием телефона. Клиентам не нужно скачивать приложение или что-то искать.", "h_c1": "Начать", "h_c2": "Наши решения", "w_tag": "Как работает 1tap", "w_h": "Одно касание — нужная страница.", "w_p": "Любой современный смартфон умеет читать NFC. Когда клиент подносит телефон к карте или стикеру 1tap, сразу открывается нужная страница: ваша страница отзывов, меню или карта лояльности. Это быстро, просто и работает и на iPhone, и на Android.", "w_1h": "Касание", "w_1p": "Клиент подносит телефон к карте или стикеру 1tap.", "w_2h": "Открытие", "w_2p": "Нужная страница открывается мгновенно — на iPhone и Android.", "w_3h": "Готово", "w_3p": "Ваша страница отзывов, меню или карта лояльности.", "sol": "Наши решения", "more": "Подробнее", "r_tag": "NFC для отзывов", "r_h": "Больше отзывов на 5 звёзд — одним касанием.", "r_p": "Большинство довольных клиентов так и не оставляют отзыв, потому что для этого нужно слишком много шагов. С 1tap они касаются телефоном карты, и ваша страница отзывов в Google или Яндексе сразу открывается — остаётся поставить оценку и написать отзыв.", "r_1": "Открывает страницу отзывов одним касанием", "r_2": "Работает с отзывами Google и Яндекс", "r_3": "Без приложений, QR-кодов и поиска", "r_4": "Разместите на стойке, на столах или у кассы — или вручайте клиентам", "r_5": "Помогает выделиться в поиске и на картах", "r_c": "Превращайте довольных гостей в видимые отзывы.", "s_tag": "NFC-стикеры", "s_h": "Ваше меню и информация о бизнесе на каждом столе.", "s_p": "Разместите NFC-стикеры 1tap на столах, стенах, дверях или стойках. Одно касание открывает вашу страницу с меню, соцсетями, сайтом и контактами. Меняйте содержимое в любое время — стикер никогда не нужно перепечатывать.", "s_1": "Мгновенный доступ к меню и ссылкам", "s_2": "Обновление содержимого в любое время без перепечатки", "s_3": "Небольшие, аккуратные, легко разместить где угодно", "s_4": "Гости меньше ждут, персонал меньше загружен", "s_c": "Всё, что нужно гостям, — в одно касание.", "c_tag": "Программа кэшбэка", "c_h": "Карта лояльности, которая живёт в телефонах ваших клиентов.", "c_p": "Дайте клиентам цифровую кэшбэк-карту, которую они сохраняют в Apple Wallet или Google Wallet. Не нужно скачивать приложение, и нет пластиковой карты, которую можно потерять. Клиенты получают кэшбэк с каждой покупки, а когда они рядом с вашим заведением, телефон показывает уведомление с балансом, предложением или новостями от вас.", "c_how": "Как это работает", "c_1h": "Добавить", "c_1p": "Клиент за несколько секунд добавляет вашу кэшбэк-карту в Apple Wallet или Google Wallet.", "c_2h": "Копить", "c_2p": "Каждая покупка пополняет кэшбэк на карте.", "c_3h": "Получить напоминание", "c_3p": "Когда клиент рядом, он получает уведомление по геолокации.", "c_4h": "Вернуться", "c_4p": "Клиент возвращается, чтобы потратить кэшбэк и накопить ещё.", "c_1": "Работает с Apple Wallet и Google Wallet, на iPhone и Android", "c_2": "Кэшбэк с каждой покупки", "c_3": "Уведомления по геолокации, когда клиенты рядом", "c_4": "Предложения, акции и новости прямо на карту в Wallet", "c_5": "В вашем фирменном стиле: с логотипом и цветами", "c_c1": "Ваши клиенты всегда носят с собой кошелёк.", "c_c2": "Теперь в нём есть и ваш бизнес.", "c_cap": "Клиент оказывается рядом с кафе и получает уведомление с балансом кэшбэка.", "y_h": "Почему бизнес выбирает 1tap", "y_1h": "Одно касание, без приложений", "y_1p": "Мгновенно работает почти на любом смартфоне.", "y_2h": "Больше отзывов", "y_2p": "Лучшая репутация в Google и Яндексе.", "y_3h": "Удобнее для гостей", "y_3p": "Меню и информация всегда под рукой.", "y_4h": "Больше повторных визитов", "y_4p": "Кэшбэк и своевременные уведомления возвращают клиентов.", "y_5h": "Всё работает вместе", "y_5p": "Отзывы, меню и лояльность в одной системе.", "k_tag": "Калькулятор кэшбэка", "k_h": "Посчитайте, что даст кэшбэк.", "k_p": "Оценка на основе ваших собственных цифр.", "k_f1": "Участников в месяц", "k_f2": "Средний чек, AMD", "k_f3": "Кэшбэк, %", "k_f4": "Доп. визитов на участника в месяц", "k_o1": "Выручка от повторных визитов в месяц", "k_o2": "Возвращённый кэшбэк", "k_o3": "Чистый результат в месяц", "amd": "AMD", "o_tag": "Для кого", "o_h": "Для мест, куда приходят люди.", "o_1": "Кафе и кофейни", "o_2": "Рестораны и бары", "o_3": "Отели", "o_4": "Салоны красоты и барбершопы", "o_5": "Магазины", "o_6": "Любой бизнес, который обслуживает клиентов лично", "t_h": "Готовы расти — касание за касанием?", "t_p": "Свяжитесь с нами на 1tap.am, чтобы начать.", "t_b": "Перейти на 1tap.am", "f_c": "© 2026 1tap", "theme": "Переключить светлую или тёмную тему", "lang": "Язык"}, "hy": {"soc": "Մենք սոցցանցերում", "f_name": "Անուն", "f_biz": "Բիզնեսի անվանում", "f_phone": "Հեռախոս", "f_mail": "Էլ. փոստ", "f_int": "Ինձ հետաքրքրում է", "f_all": "Բոլոր լուծումները", "f_msg": "Հաղորդագրություն", "f_send": "Ուղարկել", "f_ok": "Շնորհակալություն։ Սա էջի նախնական տարբերակն է, ուստի հաղորդագրությունը դեռ չի ուղարկվել։", "f_err": "Լրացրեք ձեր անունը և հեռախոսահամար կամ էլ. փոստ։", "m_cb": "Քեշբեք", "m_t": "My Cafe", "m_s": "Ձեր քեշբեքը սպասում է ձեզ։ Այցելեք այսօր։", "n_how": "Ինչպես է աշխատում", "n_rev": "Կարծիքներ", "n_stk": "Սթիքերներ", "n_cb": "Քեշբեք", "n_why": "Ինչու 1tap", "n_who": "Ում համար", "n_ct": "Կապ", "h_tag": "Խելացի NFC լուծումներ սրճարանների, ռեստորանների, հյուրանոցների և սպասարկման ոլորտի բիզնեսների համար։", "h_a": "Աճեք՝", "h_b": "հպում առ հպում։", "h_lead": "1tap-ն օգնում է ձեր բիզնեսին ստանալ ավելի շատ կարծիքներ, ավելի արագ սպասարկել հյուրերին և վերադարձնել հաճախորդներին։ Ամեն ինչ աշխատում է հեռախոսի մեկ հպումով։ Հաճախորդներին պետք չէ հավելված ներբեռնել կամ որևէ բան փնտրել։", "h_c1": "Սկսել", "h_c2": "Մեր լուծումները", "w_tag": "Ինչպես է աշխատում 1tap-ը", "w_h": "Մեկ հպում՝ ճիշտ էջը։", "w_p": "Ցանկացած ժամանակակից սմարթֆոն կարող է կարդալ NFC։ Երբ հաճախորդը հեռախոսը մոտեցնում է 1tap քարտին կամ սթիքերին, անմիջապես բացվում է անհրաժեշտ էջը՝ ձեր կարծիքների էջը, մենյուն կամ լոյալության քարտը։ Դա արագ է, պարզ և աշխատում է թե՛ iPhone-ի, թե՛ Android-ի վրա։", "w_1h": "Հպում", "w_1p": "Հաճախորդը հեռախոսը մոտեցնում է 1tap քարտին կամ սթիքերին։", "w_2h": "Բացում", "w_2p": "Անհրաժեշտ էջն անմիջապես բացվում է՝ iPhone-ում և Android-ում։", "w_3h": "Պատրաստ է", "w_3p": "Ձեր կարծիքների էջը, մենյուն կամ լոյալության քարտը։", "sol": "Մեր լուծումները", "more": "Ավելին", "r_tag": "NFC կարծիքների համար", "r_h": "Ավելի շատ 5 աստղանի կարծիքներ՝ մեկ հպումով։", "r_p": "Գոհ հաճախորդների մեծ մասը երբեք կարծիք չի թողնում, քանի որ դա չափազանց շատ քայլեր է պահանջում։ 1tap-ի դեպքում նրանք հեռախոսով հպում են քարտին, և ձեր Google-ի կամ Yandex-ի կարծիքների էջն անմիջապես բացվում է՝ պատրաստ գնահատելու և գրելու համար։", "r_1": "Բացում է ձեր կարծիքների էջը մեկ հպումով", "r_2": "Աշխատում է Google-ի և Yandex-ի կարծիքների հետ", "r_3": "Առանց հավելվածի, QR կոդի և որոնման", "r_4": "Տեղադրեք վաճառասեղանին, սեղաններին կամ դրամարկղի մոտ, կամ տվեք հաճախորդներին", "r_5": "Օգնում է առանձնանալ որոնման արդյունքներում և քարտեզներում", "r_c": "Գոհ հյուրերին վերածեք տեսանելի կարծիքների։", "s_tag": "NFC սթիքերներ", "s_h": "Ձեր մենյուն և բիզնեսի տեղեկությունները՝ յուրաքանչյուր սեղանին։", "s_p": "Տեղադրեք 1tap NFC սթիքերները սեղաններին, պատերին, դռներին կամ վաճառասեղաններին։ Մեկ հպումը բացում է ձեր էջը՝ մենյուով, սոցիալական ցանցերով, կայքով և կոնտակտային տվյալներով։ Փոխեք բովանդակությունը ցանկացած պահի, իսկ սթիքերը երբեք վերատպելու կարիք չունի։", "s_1": "Ակնթարթային մուտք ձեր մենյուին և հղումներին", "s_2": "Թարմացրեք բովանդակությունը ցանկացած պահի՝ առանց վերատպելու", "s_3": "Փոքր, կոկիկ և հեշտ է տեղադրել ցանկացած վայրում", "s_4": "Հյուրերի համար՝ քիչ սպասում, անձնակազմի համար՝ քիչ աշխատանք", "s_c": "Այն ամենը, ինչ պետք է ձեր հյուրերին՝ մեկ հպման հեռավորության վրա։", "c_tag": "Քեշբեք ծրագիր", "c_h": "Լոյալության քարտ, որն ապրում է ձեր հաճախորդների հեռախոսներում։", "c_p": "Տվեք հաճախորդներին թվային քեշբեք քարտ, որը նրանք պահում են Apple Wallet-ում կամ Google Wallet-ում։ Պետք չէ հավելված ներբեռնել, և չկա պլաստիկ քարտ, որը կարելի է կորցնել։ Հաճախորդները քեշբեք են ստանում յուրաքանչյուր գնումից, իսկ երբ նրանք ձեր բիզնեսի մոտակայքում են, հեռախոսը ցույց է տալիս ծանուցում՝ նրանց մնացորդով, առաջարկով կամ ձեր նորություններով։", "c_how": "Ինչպես է աշխատում", "c_1h": "Ավելացնել", "c_1p": "Հաճախորդը մի քանի վայրկյանում ավելացնում է ձեր քեշբեք քարտը Apple Wallet կամ Google Wallet։", "c_2h": "Կուտակել", "c_2p": "Յուրաքանչյուր գնում քեշբեք է ավելացնում քարտին։", "c_3h": "Ստանալ հիշեցում", "c_3p": "Երբ նրանք մոտակայքում են, ստանում են տեղորոշմամբ ծանուցում։", "c_4h": "Վերադառնալ", "c_4p": "Նրանք վերադառնում են՝ օգտագործելու քեշբեքը և ավելին կուտակելու։", "c_1": "Աշխատում է Apple Wallet-ի և Google Wallet-ի հետ՝ iPhone-ում և Android-ում", "c_2": "Քեշբեք յուրաքանչյուր գնումից", "c_3": "Տեղորոշմամբ ծանուցումներ, երբ հաճախորդները մոտակայքում են", "c_4": "Առաջարկներ, ակցիաներ և նորություններ՝ անմիջապես Wallet քարտին", "c_5": "Ձեր լոգոյով և գույներով", "c_c1": "Ձեր հաճախորդներն արդեն իրենց հետ են կրում դրամապանակը։", "c_c2": "Այժմ ձեր բիզնեսը դրա մեջ է։", "c_cap": "Հաճախորդը մոտենում է սրճարանին և ստանում ծանուցում՝ իր քեշբեքի մնացորդով։", "y_h": "Ինչու են բիզնեսներն ընտրում 1tap-ը", "y_1h": "Մեկ հպում, առանց հավելվածների", "y_1p": "Ակնթարթորեն աշխատում է գրեթե ցանկացած սմարթֆոնի վրա։", "y_2h": "Ավելի շատ կարծիքներ", "y_2p": "Ավելի լավ համբավ Google-ում և Yandex-ում։", "y_3h": "Ավելի լավ փորձառություն հյուրերի համար", "y_3p": "Մենյուն և տեղեկությունները միշտ ձեռքի տակ են։", "y_4h": "Ավելի շատ կրկնակի այցելություններ", "y_4p": "Քեշբեքը և ժամանակին ծանուցումները վերադարձնում են հաճախորդներին։", "y_5h": "Ամեն ինչ աշխատում է միասին", "y_5p": "Կարծիքներ, մենյու և լոյալություն՝ մեկ համակարգում։", "k_tag": "Քեշբեքի հաշվիչ", "k_h": "Տեսեք, թե ինչ կարող է տալ քեշբեքը։", "k_p": "Գնահատական՝ ձեր սեփական թվերի հիման վրա։", "k_f1": "Անդամներ ամսական", "k_f2": "Միջին չեկ, AMD", "k_f3": "Քեշբեք, %", "k_f4": "Լրացուցիչ այցեր մեկ անդամի համար ամսական", "k_o1": "Եկամուտ կրկնակի այցերից ամսական", "k_o2": "Վերադարձված քեշբեք", "k_o3": "Զուտ արդյունք ամսական", "amd": "AMD", "o_tag": "Ում համար", "o_h": "Այն վայրերի համար, ուր գալիս են մարդիկ։", "o_1": "Սրճարաններ և կոֆեշոփեր", "o_2": "Ռեստորաններ և բարեր", "o_3": "Հյուրանոցներ", "o_4": "Գեղեցկության սրահներ և վարսավիրանոցներ", "o_5": "Խանութներ", "o_6": "Ցանկացած բիզնես, որն անձամբ է սպասարկում հաճախորդներին", "t_h": "Պատրա՞ստ եք աճել՝ հպում առ հպում։", "t_p": "Կապվեք մեզ հետ 1tap.am կայքում՝ սկսելու համար։", "t_b": "Անցնել 1tap.am", "f_c": "© 2026 1tap", "theme": "Փոխել լուսավոր կամ մութ ռեժիմը", "lang": "Լեզու"}};
+/* Put your real profile links here */
+const SOCIAL={li:'',ig:'',wa:''};
+document.querySelectorAll('[data-soc]').forEach(a=>{const u=SOCIAL[a.dataset.soc];if(u){a.href=u;a.target='_blank';a.rel='noopener'}});
+const root=document.documentElement;
+const g=id=>document.getElementById(id);
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let L='en';
+const fmt=n=>Math.round(n).toLocaleString(L==='en'?'en-US':L==='ru'?'ru-RU':'hy-AM');
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+function calc(){const r=num(g('c1').value)*num(g('c4').value)*num(g('c2').value);const c=r*Math.min(num(g('c3').value),100)/100;g('o1').textContent=fmt(r);g('o2').textContent=fmt(c);g('o3').textContent=fmt(r-c)}
+function setLang(l){if(!T[l])l='en';L=l;root.lang=l;const d=T[l];
+document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(v!=null)el.textContent=v});
+document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+g('langs').setAttribute('aria-label',d.lang);g('mode').setAttribute('aria-label',d.theme);
+document.title='1tap · '+d.h_a.replace(/[,՝]$/,'')+' '+d.h_b.replace(/[.։]$/,'');calc();}
+document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);store('1tap-lang',b.dataset.l)}));
+g('mode').addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';root.dataset.mode=m;store('1tap-mode',m)});
+new MutationObserver(()=>{const t=root.dataset.theme;if((t==='dark'||t==='light')&&!read('1tap-mode'))root.dataset.mode=t}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+['c1','c2','c3','c4'].forEach(k=>g(k).addEventListener('input',calc));
+const nav=(navigator.language||'').slice(0,2);
+setLang(read('1tap-lang')||(T[nav]?nav:'en'));
+const miss=img=>img.parentElement.classList.add('miss');
+document.querySelectorAll('img').forEach(img=>{if(img.complete&&img.naturalWidth===0)miss(img);else img.addEventListener('error',()=>miss(img))});
+const gal=g('gal');const step=d=>{const w=gal.querySelector('img').getBoundingClientRect().width+20;gal.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};g('gp').addEventListener('click',()=>step(-1));g('gn').addEventListener('click',()=>step(1));gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+g('cf').addEventListener('submit',e=>{e.preventDefault();const n=g('fn'),p=g('fp'),m=g('fe');const okN=n.value.trim()!=='',okC=p.value.trim()!==''||/.+@.+\..+/.test(m.value.trim());n.classList.toggle('bad',!okN);p.classList.toggle('bad',!okC);m.classList.toggle('bad',!okC);const d=T[L];g('fs').textContent=okN&&okC?d.f_ok:d.f_err;if(okN&&okC){document.dispatchEvent(new CustomEvent('onetap:contact',{detail:Object.fromEntries(new FormData(g('cf')))}));g('cf').reset();}});
+{const bg=g('burger'),nb=g('nbar');const close=()=>{nb.classList.remove('open');bg.setAttribute('aria-expanded','false');document.body.classList.remove('menu')};bg.addEventListener('click',()=>{const o=!nb.classList.contains('open');nb.classList.toggle('open',o);bg.setAttribute('aria-expanded',String(o));document.body.classList.toggle('menu',o)});nb.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
+{const ls=[...document.querySelectorAll('#navl a')];const secs=ls.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ls.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);})}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>spy.observe(x));}
+window.oneTap={T,setLang,get lang(){return L}};
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+}</script>
 
-        <div class="contact-form-wrapper reveal-up" style="transition-delay: 150ms;">
-          <form id="contact-form" class="main-contact-form">
-            <h3 class="form-title">Send a Message</h3>
-
-            <div class="input-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required placeholder="John Doe">
-            </div>
-
-            <div class="input-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="john@example.com">
-            </div>
-
-            <div class="input-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary form-submit">Send Message</button>
-            <div id="form-feedback" class="form-feedback"></div>
-          </form>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-container">
-      <div class="footer-brand">
-        <span class="card-title" style="font-size:1.5rem">1tap<span class="dot">.am</span></span>
-        <p>Grow, tap by tap</p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> 1tap.am. All rights reserved.</p>
-        <div class="footer-socials">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-              <path
-                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg></a>
-          <a href="https://www.linkedin.com/company/1taparmenia" aria-label="LinkedIn"><svg viewBox="0 0 24 24"
-              fill="currentColor" width="20" height="20">
-              <path
-                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-            </svg></a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script type="module" src="/src/main.js"></script>
+<!-- 1tap-admin overlay -->
+<script src="/tap-site.js" defer></script>
+<script type="module" src="/src/main.js"></script>
+<!-- /1tap-admin overlay -->
 </body>
-
 </html>

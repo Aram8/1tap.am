@@ -252,7 +252,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}body{transition:none}}
 </style>
-<script>{let m=null;try{m=localStorage.getItem('1tap-mode')}catch(e){}const t=document.documentElement.dataset.theme;document.documentElement.dataset.mode=m||(t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}</script>
+<script>{let m=null;try{m=localStorage.getItem('1tap-mode')}catch(e){}document.documentElement.dataset.mode=m||'light'}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

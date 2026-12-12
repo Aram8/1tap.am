@@ -1,0 +1,115 @@
+// Shared helpers for the 1tap backend (Vercel Functions, no npm packages needed).
+// Storage: Upstash Redis over its REST API. In Vercel: Storage → Marketplace → Upstash Redis → Connect.
+// That adds KV_REST_API_URL and KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL/TOKEN) automatically.
+// Login: set ADMIN_PASSWORD in Vercel → Settings → Environment Variables.
+
+const env = (k) => (typeof process !== 'undefined' && process.env ? process.env[k] : undefined);
+const REDIS_URL = () => env('KV_REST_API_URL') || env('UPSTASH_REDIS_REST_URL');
+const REDIS_TOKEN = () => env('KV_REST_API_TOKEN') || env('UPSTASH_REDIS_REST_TOKEN');
+
+export async function redis(...cmd) {
+  const url = REDIS_URL(), token = REDIS_TOKEN();
+  if (!url || !token) throw new HttpError(503, 'Storage is not connected yet (Upstash Redis).');
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(cmd.map(String)),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error('Storage error: ' + (j.error || r.status));
+  return j.result;
+}
+
+export class HttpError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
+export function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
+  });
+}
+
+// Wrap a handler so thrown errors become JSON responses.
+export const handle = (fn) => async (req) => {
+  try { return await fn(req); }
+  catch (e) {
+    if (e instanceof HttpError) return json({ error: e.message }, e.status);
+    console.error(e);
+    return json({ error: 'Something went wrong on the server.' }, 500);
+  }
+};
+
+export async function body(req, max = 6_000_000) {
+  const t = await req.text();
+  if (t.length > max) throw new HttpError(413, 'Too large.');
+  try { return JSON.parse(t || '{}'); } catch { throw new HttpError(400, 'Bad JSON.'); }
+}
+
+export function clientIp(req) {
+  const f = req.headers.get('x-forwarded-for') || '';
+  return (f.split(',')[0] || req.headers.get('x-real-ip') || 'unknown').trim();
+}
+
+// Allow at most `limit` hits per `seconds` for a key. Returns true when allowed.
+export async function rateLimit(key, limit, seconds) {
+  const k = 'rl:' + key;
+  const n = await redis('INCR', k);
+  if (n === 1) await redis('EXPIRE', k, seconds);
+  return n <= limit;
+}
+
+/* ---------- sessions: HMAC-signed cookie, no database needed ---------- */
+const enc = new TextEncoder();
+const b64u = (buf) => Buffer.from(buf).toString('base64url');
+
+async function hmac(data) {
+  const secret = env('SESSION_SECRET') || ('1tap:' + (env('ADMIN_PASSWORD') || ''));
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
+}
+
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+export async function passwordOk(pw) {
+  const real = env('ADMIN_PASSWORD');
+  if (!real) throw new HttpError(503, 'ADMIN_PASSWORD is not set in Vercel yet.');
+  // Compare hashes so the comparison is constant-length.
+  return safeEqual(await hmac('pw:' + pw), await hmac('pw:' + real));
+}
+
+const COOKIE = 'tap_admin';
+const DAYS = 14;
+
+export async function sessionCookie() {
+  const exp = Date.now() + DAYS * 864e5;
+  const v = exp + '.' + (await hmac('s:' + exp));
+  return `${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${DAYS * 86400}`;
+}
+export const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+
+export async function isAdmin(req) {
+  const c = req.headers.get('cookie') || '';
+  const m = c.match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]+)'));
+  if (!m) return false;
+  const [exp, sig] = m[1].split('.');
+  if (!exp || !sig || Number(exp) < Date.now()) return false;
+  return safeEqual(sig, await hmac('s:' + exp));
+}
+
+export async function requireAdmin(req) {
+  if (!(await isAdmin(req))) throw new HttpError(401, 'Please sign in again.');
+  // Block cross-site writes (cookie is SameSite=Strict, this is a second layer).
+  if (req.method !== 'GET') {
+    const o = req.headers.get('origin');
+    const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
+    if (o && host && new URL(o).host !== host) throw new HttpError(403, 'Wrong origin.');
+  }
+}
+
+export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);

@@ -75,7 +75,9 @@ export function clientIp(req) {
 // Allow at most `limit` hits per `seconds` for a key. Returns true when allowed.
 export async function rateLimit(key, limit, seconds) {
   const k = 'rl:' + key;
-  const n = await redis('INCR', k);
+  let n;
+  try { n = await redis('INCR', k); }
+  catch (e) { if (e instanceof HttpError && e.status === 503) return true; throw e; } // storage not connected: don't block sign-in
   if (n === 1) await redis('EXPIRE', k, seconds);
   return n <= limit;
 }

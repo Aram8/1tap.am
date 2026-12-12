@@ -1,4 +1,4 @@
-/* 1tap site overlay: applies the edits saved in /admin and sends the contact form to /api/contact.
+/* 1tap site overlay: applies the edits saved in the admin page and sends the contact form to /api/contact.
    It only uses the page's public hooks: window.oneTap {T, setLang, lang}, section ids, data-i keys,
    data-soc links and the 'onetap:contact' event. If the API is unreachable the page stays as designed. */
 (() => {

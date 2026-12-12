@@ -82,6 +82,15 @@ export async function rateLimit(key, limit, seconds) {
   return n <= limit;
 }
 
+// Read a counter without changing it. If storage is not connected, never block.
+export async function peekLimit(key, limit) {
+  try { return Number((await redis('GET', 'rl:' + key)) || 0) < limit; }
+  catch (e) { if (e instanceof HttpError && e.status === 503) return true; throw e; }
+}
+export async function clearLimit(key) {
+  try { await redis('DEL', 'rl:' + key); } catch {}
+}
+
 /* ---------- sessions: HMAC-signed cookie, no database needed ---------- */
 const enc = new TextEncoder();
 const b64u = (buf) => Buffer.from(buf).toString('base64url');
@@ -99,7 +108,10 @@ function safeEqual(a, b) {
 }
 
 export async function passwordOk(pw) {
-  const real = env('ADMIN_PASSWORD');
+  // Ignore stray spaces or quotes around the value pasted into Vercel, and around what was typed.
+  const clean = (v) => String(v || '').trim().replace(/^(["'])(.*)\1$/, '$2').trim();
+  const real = clean(env('ADMIN_PASSWORD'));
+  pw = clean(pw);
   if (!real) throw new HttpError(503, 'ADMIN_PASSWORD is not set in Vercel yet.');
   // Compare hashes so the comparison is constant-length.
   return safeEqual(await hmac('pw:' + pw), await hmac('pw:' + real));

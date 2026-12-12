@@ -157,6 +157,10 @@ dialog .ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;bord
           <div class="field"><label for="s_li">LinkedIn page link</label><input type="url" id="s_li" placeholder="https://www.linkedin.com/company/…"></div>
           <div class="field"><label for="s_ig">Instagram link</label><input type="url" id="s_ig" placeholder="https://www.instagram.com/…"></div>
           <div class="field"><label for="s_wa">WhatsApp number</label><input type="text" id="s_wa" placeholder="+374 XX XXX XXX"><span class="muted">Type the number with country code. It becomes a WhatsApp chat link.</span></div>
+          <h3 style="margin-top:22px">More social networks</h3>
+          <p class="muted">Shown next to the links above, in the contact section and the footer.</p>
+          <div id="s_extra"></div>
+          <button class="btn sm" type="button" id="s_add">+ Add social network</button>
         </div>
       </section>
 
@@ -447,9 +451,30 @@ function renderImgs() {
 function renderLinks() {
   $('#s_li').value = draft.social.li || ''; $('#s_ig').value = draft.social.ig || '';
   $('#s_wa').value = (draft.social.wa || '').replace('https://wa.me/', draft.social.wa ? '+' : '');
+  renderExtra();
 }
 $('#s_li').oninput = () => { draft.social.li = $('#s_li').value.trim(); changed(); };
 $('#s_ig').oninput = () => { draft.social.ig = $('#s_ig').value.trim(); changed(); };
+const NETS = { fb: ['Facebook', 'https://www.facebook.com/…'], tg: ['Telegram', 'https://t.me/…'], tt: ['TikTok', 'https://www.tiktok.com/@…'], yt: ['YouTube', 'https://www.youtube.com/@…'], x: ['X (Twitter)', 'https://x.com/…'], vb: ['Viber', 'viber://chat?number=%2B374…'], link: ['Other', 'https://…'] };
+function renderExtra() {
+  const box = $('#s_extra'); box.innerHTML = '';
+  const list = draft.social.extra = Array.isArray(draft.social.extra) ? draft.social.extra : [];
+  list.forEach((it, i) => {
+    const sel = el('select', { ariaLabel: 'Network' }, Object.entries(NETS).map(([k, [n]]) => el('option', { value: k, textContent: n, selected: it.type === k })));
+    const name = el('input', { type: 'text', value: it.name || '', placeholder: 'Name shown on the site', ariaLabel: 'Name' });
+    const url = el('input', { type: 'url', value: it.url || '', placeholder: (NETS[it.type] || NETS.link)[1], ariaLabel: 'Link' });
+    sel.onchange = () => { const old = NETS[it.type] ? NETS[it.type][0] : ''; it.type = sel.value; if (!it.name || it.name === old) { it.name = sel.value === 'link' ? '' : NETS[sel.value][0]; name.value = it.name; } url.placeholder = NETS[sel.value][1]; changed(); };
+    name.oninput = () => { it.name = name.value.trim(); changed(); };
+    const chk = () => { url.style.borderColor = !url.value.trim() || /^(https:\/\/|viber:\/\/)/i.test(url.value.trim()) ? '' : '#D9534F'; url.title = url.style.borderColor ? 'Links must start with https://' : ''; };
+    url.oninput = () => { it.url = url.value.trim(); chk(); changed(); }; chk();
+    const move = (d) => { const j = i + d; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; renderExtra(); changed(); };
+    box.append(el('div', { className: 'row', style: 'margin-bottom:10px;flex-wrap:nowrap' },
+      el('div', { style: 'flex:0 0 130px' }, sel), el('div', { style: 'flex:1 1 140px' }, name), el('div', { style: 'flex:2 1 220px' }, url),
+      el('button', { type: 'button', className: 'btn ghost sm', textContent: '↑', title: 'Move up', onclick: () => move(-1) }),
+      el('button', { type: 'button', className: 'btn ghost sm', textContent: 'Remove', onclick: () => { list.splice(i, 1); renderExtra(); changed(); } })));
+  });
+}
+$('#s_add').onclick = () => { draft.social.extra = Array.isArray(draft.social.extra) ? draft.social.extra : []; draft.social.extra.push({ type: 'fb', name: 'Facebook', url: '' }); renderExtra(); changed(); $('#s_extra').lastElementChild.querySelector('input[type=url]').focus(); };
 $('#s_wa').oninput = () => { const d = $('#s_wa').value.replace(/[^\d]/g, ''); draft.social.wa = d ? 'https://wa.me/' + d : ''; changed(); };
 
 /* ---------- history ---------- */

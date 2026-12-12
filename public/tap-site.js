@@ -103,11 +103,33 @@
     });
   }
 
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICONS = {
+    fb: '<path d="M14.5 8H16V4.5h-2.5A3.5 3.5 0 0 0 10 8v2.5H8V14h2v6.5h3.5V14H16l.5-3.5h-3V8.5a.5.5 0 0 1 .5-.5z"/>',
+    tg: '<path d="M21 4 3 11.2l6 2.3L18 7l-7 8 6.5 5L21 4z"/>',
+    tt: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.2 4 5 4.2"/>',
+    yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+    x: '<path d="M5 4l14 16M19 4 5 20"/>',
+    vb: '<path d="M5 4.5c0-.8.7-1.5 1.5-1.5h1.8l1.5 4-2 1.3a10 10 0 0 0 5.4 5.4l1.3-2 4 1.5v1.8c0 .8-.7 1.5-1.5 1.5A13 13 0 0 1 5 4.5z"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  };
+  const linkOk = (u) => safeUrl(u) || (/^viber:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+
   function applySocial() {
     const s = C.social || {};
     document.querySelectorAll('[data-soc]').forEach((a) => {
       const u = safeUrl(s[a.dataset.soc]);
       if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+    });
+    // Extra networks added in the admin: a pill in the contact section and a link in the footer.
+    document.querySelectorAll('[data-soc-extra]').forEach((n) => n.remove());
+    const extra = (Array.isArray(s.extra) ? s.extra : []).filter((it) => it && linkOk(it.url));
+    const pills = document.querySelector('.socs'), foot = document.querySelector('footer .fl');
+    extra.forEach((it) => {
+      const u = linkOk(it.url), name = String(it.name || '').trim() || 'Link', icon = ICONS[it.type] || ICONS.link;
+      const attrs = `href="${esc(u)}" target="_blank" rel="noopener" data-soc-extra`;
+      if (pills) pills.insertAdjacentHTML('beforeend', `<a class="soc" ${attrs} aria-label="${esc(name)}">${svg(icon)}<span>${esc(name)}</span></a>`);
+      if (foot) foot.insertAdjacentHTML('beforeend', `<a ${attrs}>${esc(name)}</a>`);
     });
   }
 

@@ -1,7 +1,7 @@
 import { handle, json, body, redis, requireAdmin, HttpError } from './_lib.js';
 
 // The whole site's edits are one JSON document:
-// { text:{en:{key:value},hy:{},ru:{}}, order:[sectionIds], hidden:[ids], custom:{id:{...}}, images:{file:url}, social:{li,ig,wa}, updatedAt }
+// { text:{en:{key:value},hy:{},ru:{}}, order:[sectionIds], hidden:[ids], custom:{id:{...}}, images:{file:url}, social:{li,ig,wa,extra:[{type,name,url}]}, updatedAt }
 const KEY = 'site:content';
 
 export const GET = handle(async () => {

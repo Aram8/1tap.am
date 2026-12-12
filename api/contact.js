@@ -8,7 +8,11 @@ export const POST = handle(async (req) => {
   if (b.website) return json({ ok: true }); // hidden honeypot field: bots fill it, people don't
   const m = {};
   for (const [k, max] of Object.entries(FIELDS)) m[k] = String(b[k] ?? '').trim().slice(0, max);
-  if (!m.name || (!m.phone && !/.+@.+\..+/.test(m.email))) throw new HttpError(400, 'Name and phone or email are required.');
+  const digits = (m.phone.match(/\d/g) || []).length;
+  const okName = m.name.length >= 2;
+  const okPhone = /^\+?[\d\s().-]+$/.test(m.phone) && digits >= 8 && digits <= 15;
+  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.email);
+  if (!okName || !okPhone || !okEmail) throw new HttpError(400, 'Full name, a valid phone number and a valid email are all required.');
   if (!(await rateLimit('contact:' + clientIp(req), 5, 600))) throw new HttpError(429, 'Too many messages. Try again later.');
   m.id = newId();
   m.at = new Date().toISOString();

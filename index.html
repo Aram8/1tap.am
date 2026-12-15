@@ -253,7 +253,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}body{transition:none}}
 </style>
-<script>{let m=null;try{m=localStorage.getItem('1tap-mode')}catch(e){}document.documentElement.dataset.mode=m==='light'?'light':'dark'}</script>
+<script>{let m=null;try{m=localStorage.getItem('1tap-theme')}catch(e){}document.documentElement.dataset.mode=m==='light'?'light':'dark'}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -417,8 +417,8 @@ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-press
 g('langs').setAttribute('aria-label',d.lang);g('mode').setAttribute('aria-label',d.theme);
 document.title='1tap · '+d.h_a.replace(/[,՝]$/,'')+' '+d.h_b.replace(/[.։]$/,'');calc();}
 document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);store('1tap-lang',b.dataset.l)}));
-g('mode').addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';root.dataset.mode=m;store('1tap-mode',m)});
-new MutationObserver(()=>{const t=root.dataset.theme;if((t==='dark'||t==='light')&&!read('1tap-mode'))root.dataset.mode=t}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+g('mode').addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';root.dataset.mode=m;store('1tap-theme',m)});
+new MutationObserver(()=>{const t=root.dataset.theme;if((t==='dark'||t==='light')&&!read('1tap-theme'))root.dataset.mode=t}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 ['c1','c2','c3','c4'].forEach(k=>g(k).addEventListener('input',calc));
 const nav=(navigator.language||'').slice(0,2);
 setLang(read('1tap-lang')||(T[nav]?nav:'en'));

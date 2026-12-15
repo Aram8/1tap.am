@@ -120,8 +120,8 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .trio p{color:var(--mute);font-size:17px;max-width:20em}
 .trio .tv{margin-top:auto;padding-top:36px;width:100%;display:grid;place-items:end center;height:clamp(220px,24vw,300px)}
 .trio .tv img{max-width:86%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.trio .tv img.cd{border-radius:14px;transform:rotate(-5deg) translateY(10px);box-shadow:0 24px 50px rgba(14,36,64,.3);max-width:80%}
-.trio .tv.pb{padding-bottom:28px}
+.trio .tv img.cd{border-radius:14px;transform:rotate(-5deg);box-shadow:0 24px 50px rgba(14,36,64,.3);max-width:80%}
+.trio .tv{place-items:center;padding-bottom:32px}
 .trio .tv img.ph2{border-radius:18px;max-width:92%}
 @media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
 /* detail rows */
@@ -140,7 +140,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .ph.fit img{width:auto;height:auto;max-width:82%;max-height:82%;object-fit:contain}
 .ph.fit .cards img{width:76%;height:auto;max-width:none;max-height:none;object-fit:cover}
 .ph.fit img.card{border-radius:16px;box-shadow:0 30px 60px rgba(14,36,64,.3);transform:rotate(-5deg)}
-.ph.fit img.stk{filter:drop-shadow(0 30px 50px rgba(14,36,64,.35))}
+.ph.fit img.stk{position:absolute;top:8%;left:8%;width:84%;height:84%;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(14,36,64,.35))}
 .det h2{margin-bottom:32px}
 .det .b{color:var(--mute)}
 .ticks{list-style:none;margin:44px 0;padding:0;display:grid;gap:20px}
@@ -299,7 +299,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 <div class="head c rv"><h2 data-i="sol">Our solutions</h2></div>
 <div class="trio rv">
 <a href="#reviews"><h3 data-i="r_tag">NFC for Reviews</h3><p data-i="r_h">More 5-star reviews, with one tap.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img class="cd" src="card-front.jpg" alt=""></div></a>
-<a href="#stickers" class="dk"><h3 data-i="s_tag">NFC Stickers</h3><p data-i="s_h">Your menu and business info on every table.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img src="sticker.png" alt="" style="max-width:68%;transform:translateY(18%)"></div></a>
+<a href="#stickers" class="dk"><h3 data-i="s_tag">NFC Stickers</h3><p data-i="s_h">Your menu and business info on every table.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img src="sticker.png" alt="" style="max-width:68%"></div></a>
 <a href="#cashback"><h3 data-i="c_tag">Cashback Software</h3><p data-i="c_h">A loyalty card that lives in your customers&#x27; phones.</p><span class="more" data-i="more">Learn more</span><div class="tv pb"><img class="ph2" src="wallet.jpg" alt=""></div></a>
 </div>
 </section>

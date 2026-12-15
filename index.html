@@ -121,7 +121,8 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .trio .tv{margin-top:auto;padding-top:36px;width:100%;display:grid;place-items:end center;height:clamp(220px,24vw,300px)}
 .trio .tv img{max-width:86%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .trio .tv img.cd{border-radius:14px;transform:rotate(-5deg) translateY(10px);box-shadow:0 24px 50px rgba(14,36,64,.3);max-width:80%}
-.trio .tv img.ph2{border-radius:18px 18px 0 0;max-width:92%}
+.trio .tv.pb{padding-bottom:28px}
+.trio .tv img.ph2{border-radius:18px;max-width:92%}
 @media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
 /* detail rows */
 .det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,8vw,128px);align-items:center}
@@ -252,7 +253,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}body{transition:none}}
 </style>
-<script>{let m=null;try{m=localStorage.getItem('1tap-mode')}catch(e){}document.documentElement.dataset.mode=m||'light'}</script>
+<script>{let m=null;try{m=sessionStorage.getItem('1tap-mode')}catch(e){}document.documentElement.dataset.mode=m==='dark'?'dark':'light'}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -299,7 +300,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 <div class="trio rv">
 <a href="#reviews"><h3 data-i="r_tag">NFC for Reviews</h3><p data-i="r_h">More 5-star reviews, with one tap.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img class="cd" src="card-front.jpg" alt=""></div></a>
 <a href="#stickers" class="dk"><h3 data-i="s_tag">NFC Stickers</h3><p data-i="s_h">Your menu and business info on every table.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img src="sticker.png" alt="" style="max-width:68%;transform:translateY(18%)"></div></a>
-<a href="#cashback"><h3 data-i="c_tag">Cashback Software</h3><p data-i="c_h">A loyalty card that lives in your customers&#x27; phones.</p><span class="more" data-i="more">Learn more</span><div class="tv"><img class="ph2" src="wallet.jpg" alt=""></div></a>
+<a href="#cashback"><h3 data-i="c_tag">Cashback Software</h3><p data-i="c_h">A loyalty card that lives in your customers&#x27; phones.</p><span class="more" data-i="more">Learn more</span><div class="tv pb"><img class="ph2" src="wallet.jpg" alt=""></div></a>
 </div>
 </section>
 
@@ -321,7 +322,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 <div class="cbp" id="cashback"><div class="cbox"><div class="wrap">
 <div class="det">
-<div class="ph rv" style="aspect-ratio:1080/840"><img src="wallet.jpg" alt="1tap cashback card saved in the phone wallet"></div>
+<div class="ph rv" style="aspect-ratio:1080/990"><img src="wallet.jpg" alt="1tap cashback card saved in the phone wallet"></div>
 <div class="rv">
 <span class="lbl">03 · <span data-i="c_tag">Cashback Software</span></span>
 <h2 data-i="c_h">A loyalty card that lives in your customers&#x27; phones.</h2><p class="b" data-i="c_p">Give customers a digital cashback card they save to Apple Wallet or Google Wallet. There&#x27;s no app to download and no plastic card to lose. Customers earn cashback on every purchase, and when they&#x27;re near your business, their phone shows an alert with their balance, an offer or news from you.</p>
@@ -416,8 +417,8 @@ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-press
 g('langs').setAttribute('aria-label',d.lang);g('mode').setAttribute('aria-label',d.theme);
 document.title='1tap · '+d.h_a.replace(/[,՝]$/,'')+' '+d.h_b.replace(/[.։]$/,'');calc();}
 document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);store('1tap-lang',b.dataset.l)}));
-g('mode').addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';root.dataset.mode=m;store('1tap-mode',m)});
-new MutationObserver(()=>{const t=root.dataset.theme;if((t==='dark'||t==='light')&&!read('1tap-mode'))root.dataset.mode=t}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+g('mode').addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';root.dataset.mode=m;try{sessionStorage.setItem('1tap-mode',m)}catch(e){}});
+new MutationObserver(()=>{const t=root.dataset.theme;if((t==='dark'||t==='light')&&!(()=>{try{return sessionStorage.getItem('1tap-mode')}catch(e){return null}})())root.dataset.mode=t}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 ['c1','c2','c3','c4'].forEach(k=>g(k).addEventListener('input',calc));
 const nav=(navigator.language||'').slice(0,2);
 setLang(read('1tap-lang')||(T[nav]?nav:'en'));

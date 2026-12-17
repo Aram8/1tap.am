@@ -129,8 +129,9 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .det.rev>.ph{order:2}
 .duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:clamp(88px,11vw,152px)}
 .duo .ph{border-radius:28px 28px 28px 8px}
-.gal{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:56px;scrollbar-width:thin}
-.gal img{flex:0 0 min(78%,340px);aspect-ratio:1080/1350;border-radius:22px;scroll-snap-align:start;object-fit:cover}
+.gal{display:flex;align-items:flex-start;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:56px;scrollbar-width:thin}
+.gal .gi{flex:0 0 min(78%,340px);width:min(78%,340px);border-radius:22px;overflow:hidden;scroll-snap-align:start}
+.gal .gi img{width:100%;height:auto;max-width:none;aspect-ratio:1080/1350;object-fit:cover}
 .gnav{display:flex;gap:10px;margin-top:20px}
 .gnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
 .gnav button:hover{background:rgba(255,255,255,.1)}
@@ -338,7 +339,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 24px}
 <div><i>3</i><h3 data-i="c_3h">Get reminded</h3><p data-i="c_3p">When they&#x27;re nearby, they get a location-based alert.</p></div>
 <div><i>4</i><h3 data-i="c_4h">Return</h3><p data-i="c_4p">They come back to use their cashback and earn more.</p></div>
 </div>
-<div class="gal rv" id="gal" tabindex="0" aria-label="How customers join TapCashback, slides"><img src="th1.jpg" alt="How customers join TapCashback: iPhone and Android, 3% cashback"><img src="th3.jpg" alt="Step: tap the 1tap card or sticker"><img src="th2.jpg" alt="Step: enter your name, surname and phone number"><img src="th4.jpg" alt="Step: add the card to the wallet in seconds"></div>
+<div class="gal rv" id="gal" tabindex="0" aria-label="How customers join TapCashback, slides"><div class="gi"><img src="th1.jpg" alt="How customers join TapCashback: iPhone and Android, 3% cashback"></div><div class="gi"><img src="th3.jpg" alt="Step: tap the 1tap card or sticker"></div><div class="gi"><img src="th2.jpg" alt="Step: enter your name, surname and phone number"></div><div class="gi"><img src="th4.jpg" alt="Step: add the card to the wallet in seconds"></div></div>
 <div class="gnav"><button type="button" id="gp" aria-label="Previous">←</button><button type="button" id="gn" aria-label="Next">→</button></div>
 <div class="wl rv">
 <h3><span data-i="c_c1" style="color:#fff">Your customers already carry their wallet.</span><span data-i="c_c2">Now your business is in it.</span></h3>
@@ -424,7 +425,8 @@ const nav=(navigator.language||'').slice(0,2);
 setLang(read('1tap-lang')||(T[nav]?nav:'en'));
 const miss=img=>img.parentElement.classList.add('miss');
 document.querySelectorAll('img').forEach(img=>{if(img.complete&&img.naturalWidth===0)miss(img);else img.addEventListener('error',()=>miss(img))});
-const gal=g('gal');const step=d=>{const w=gal.querySelector('img').getBoundingClientRect().width+20;gal.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};g('gp').addEventListener('click',()=>step(-1));g('gn').addEventListener('click',()=>step(1));gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+const gal=g('gal');const step=d=>{const w=gal.querySelector('.gi').getBoundingClientRect().width+24;gal.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};{let t;const fit=()=>{const l=gal.lastElementChild;if(!l)return;const max=Math.max(0,gal.scrollLeft+l.getBoundingClientRect().right-gal.getBoundingClientRect().left-gal.clientWidth);if(gal.scrollLeft>max+2)gal.scrollTo({left:max})};gal.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(fit,150)},{passive:true})}
+g('gp').addEventListener('click',()=>step(-1));g('gn').addEventListener('click',()=>step(1));gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 g('cf').addEventListener('submit',e=>{e.preventDefault();const n=g('fn'),p=g('fp'),m=g('fe');const okN=n.value.trim().length>=2,okP=/^\+?[\d\s().-]+$/.test(p.value.trim())&&(p.value.match(/\d/g)||[]).length>=8&&(p.value.match(/\d/g)||[]).length<=15,okM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim());n.classList.toggle('bad',!okN);p.classList.toggle('bad',!okP);m.classList.toggle('bad',!okM);const ok=okN&&okP&&okM,d=T[L];g('fs').textContent=ok?d.f_ok:d.f_err;if(!ok){[n,p,m].find(x=>x.classList.contains('bad')).focus()}if(ok){document.dispatchEvent(new CustomEvent('onetap:contact',{detail:Object.fromEntries(new FormData(g('cf')))}));g('cf').reset();}});
 {const bg=g('burger'),nb=g('nbar');const close=()=>{nb.classList.remove('open');bg.setAttribute('aria-expanded','false');document.body.classList.remove('menu')};bg.addEventListener('click',()=>{const o=!nb.classList.contains('open');nb.classList.toggle('open',o);bg.setAttribute('aria-expanded',String(o));document.body.classList.toggle('menu',o)});nb.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
 {const ls=[...document.querySelectorAll('#navl a')];const secs=ls.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ls.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);})}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>spy.observe(x));}
